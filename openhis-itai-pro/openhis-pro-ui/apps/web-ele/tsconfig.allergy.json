@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/views/allergy/**/*.ts", "src/views/allergy/**/*.vue", "src/**/*.d.ts"],
+  "exclude": ["node_modules", "src/emrEditor/migration"]
+}

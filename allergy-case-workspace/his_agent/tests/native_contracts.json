@@ -1,0 +1,1747 @@
+{
+  "patient/editPatient": {
+    "request_schema": {
+      "$ref": "#/components/schemas/UpdatePatientRequest"
+    },
+    "components": {
+      "UpdatePatientRequest": {
+        "description": "UpdatePatientRequest",
+        "properties": {
+          "addressProvince": {},
+          "linkTelcom": {},
+          "idCard": {},
+          "patientIdInfoList": {
+            "items": {
+              "$ref": "#/components/schemas/CreatePatientIdentifierRequest"
+            }
+          },
+          "linkName": {},
+          "linkRelationCode": {
+            "format": "int32"
+          },
+          "nationalityCode": {},
+          "educationLevelCode": {},
+          "id": {
+            "format": "int64"
+          },
+          "bloodAbo": {
+            "format": "int32"
+          },
+          "genderEnum": {},
+          "activeFlag": {},
+          "addressCity": {},
+          "address": {},
+          "maritalStatusEnum": {},
+          "birthDate": {
+            "format": "date-time"
+          },
+          "bloodRh": {
+            "format": "int32"
+          },
+          "workCompany": {},
+          "phone": {},
+          "addressStreet": {},
+          "name": {},
+          "addressDistrict": {},
+          "prfsEnum": {},
+          "deceasedDate": {
+            "format": "date-time"
+          },
+          "age": {
+            "format": "int32"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "CreatePatientIdentifierRequest": {
+        "description": "CreatePatientIdentifierRequest",
+        "properties": {
+          "identifierNo": {},
+          "startTime": {},
+          "endTime": {},
+          "useEnum": {},
+          "typeCode": {}
+        }
+      }
+    },
+    "summary": "editPatient"
+  },
+  "outpatientCharge/confirmOutpatientChargeSettlement": {
+    "request_schema": {
+      "$ref": "#/components/schemas/ConfirmOutpatientChargeSettlementRequest"
+    },
+    "components": {
+      "ConfirmOutpatientChargeSettlementRequest": {
+        "description": "ConfirmOutpatientChargeSettlementRequest",
+        "properties": {
+          "paymentDraftId": {
+            "format": "int64"
+          },
+          "clientScanResult": {
+            "$ref": "#/components/schemas/ClientScanResultDto"
+          },
+          "ybChrgBchno": {},
+          "outcomeEnum": {},
+          "billDate": {
+            "format": "date-time"
+          },
+          "ybChrgBchnos": {
+            "items": {}
+          },
+          "cashierDiscountRate": {
+            "format": "double"
+          },
+          "encounterId": {
+            "format": "int64"
+          },
+          "chargeItemIds": {
+            "items": {
+              "format": "int64"
+            }
+          },
+          "paymentDetails": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentDetailSubmitDto"
+            }
+          }
+        }
+      },
+      "ClientScanResultDto": {
+        "description": "ClientScanResultDto",
+        "properties": {
+          "payType": {},
+          "tradeNo": {},
+          "respMsg": {},
+          "txnAmtFen": {
+            "format": "int64"
+          },
+          "respCode": {},
+          "merTradeNo": {}
+        }
+      },
+      "PaymentDetailSubmitDto": {
+        "description": "PaymentDetailSubmitDto",
+        "properties": {
+          "amount": {
+            "format": "double",
+            "description": "金额"
+          },
+          "payChannelCode": {
+            "description": "支付渠道编码"
+          }
+        }
+      }
+    },
+    "summary": "confirmOutpatientChargeSettlement"
+  },
+  "doctorStationAdvice/getDoctorStationAdviceOrderBindInfo": {
+    "request_schema": {
+      "$ref": "#/components/schemas/GetDoctorStationAdviceOrderBindInfoRequest"
+    },
+    "components": {
+      "GetDoctorStationAdviceOrderBindInfoRequest": {
+        "description": "GetDoctorStationAdviceOrderBindInfoRequest",
+        "properties": {
+          "itemId": {
+            "format": "int64",
+            "description": "主数据主键"
+          },
+          "bindType": {
+            "description": "绑定来源类型：USAGE（用法）/ ACTIVITY（诊疗）"
+          },
+          "organizationUnitId": {
+            "format": "int64",
+            "description": "机构单元过滤"
+          },
+          "itemNo": {
+            "description": "主数据业务号或定义 id 的字符串形态"
+          }
+        },
+        "required": [
+          "bindType",
+          "itemNo"
+        ]
+      }
+    },
+    "summary": "getDoctorStationAdviceOrderBindInfo"
+  },
+  "doctorStationAdvice/initDoctorStationAdvice": {
+    "request_schema": {
+      "$ref": "#/components/schemas/InitDoctorStationAdviceRequest"
+    },
+    "components": {
+      "InitDoctorStationAdviceRequest": {
+        "description": "InitDoctorStationAdviceRequest",
+        "properties": {
+          "patientId": {
+            "format": "int64",
+            "description": "患者标识"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊标识"
+          }
+        },
+        "required": [
+          "encounterId",
+          "patientId"
+        ]
+      }
+    },
+    "summary": "initDoctorStationAdvice"
+  },
+  "doctorStationAdvice/listActivityExecutionLocations": {
+    "components": {
+      "ListActivityExecutionLocationsRequest": {
+        "description": "ListActivityExecutionLocationsRequest",
+        "properties": {
+          "activityDefinitionId": {
+            "description": "诊疗活动定义主键",
+            "format": "int64"
+          },
+          "encounterId": {
+            "description": "就诊主键",
+            "format": "int64"
+          },
+          "patientId": {
+            "description": "患者主键（须与就诊绑定一致）",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "request_schema": {
+      "$ref": "#/components/schemas/ListActivityExecutionLocationsRequest"
+    },
+    "summary": "listActivityExecutionLocations"
+  },
+  "doctorStationAdvice/pageDoctorStationAdvice": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageDoctorStationAdviceRequest"
+    },
+    "components": {
+      "PageDoctorStationAdviceRequest": {
+        "description": "PageDoctorStationAdviceRequest",
+        "properties": {
+          "patientId": {
+            "format": "int64",
+            "description": "患者主键"
+          },
+          "endDate": {
+            "format": "date-time"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "requestStatusEnumIn": {
+            "description": "医嘱发布态 RequestStatus code 集合",
+            "items": {}
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊主键"
+          },
+          "sortDirection": {},
+          "adviceScopeTabCode": {
+            "description": "医嘱查询范围 Tab：CURRENT_ADVICE=当前医嘱（默认），HISTORY=历史医嘱"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "orderingDepartmentId": {
+            "format": "int64",
+            "description": "开单科室组织主键（adm_organization.id）；空表示不按科室过滤"
+          },
+          "keyword": {},
+          "startDate": {
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "encounterId",
+          "patientId"
+        ]
+      }
+    },
+    "summary": "pageDoctorStationAdvice"
+  },
+  "doctorStationAdvice/pageDoctorStationAdviceCatalog": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageDoctorStationAdviceCatalogRequest"
+    },
+    "components": {
+      "PageDoctorStationAdviceCatalogRequest": {
+        "description": "PageDoctorStationAdviceCatalogRequest",
+        "properties": {
+          "prepickedProductKeys": {
+            "description": "预选产品键集合",
+            "items": {
+              "$ref": "#/components/schemas/PrepickedProductKeyDto"
+            }
+          },
+          "pharmacyLocationId": {
+            "format": "int64",
+            "description": "可选药房/库房 id，用于收窄库存维度"
+          },
+          "positiveQuantityOnly": {
+            "description": "仅看库存>0（药/耗，按取药模板库位）；true 时分页前过滤，诊疗不受影响"
+          },
+          "patientId": {
+            "format": "int64",
+            "description": "患者标识"
+          },
+          "endDate": {
+            "format": "date-time"
+          },
+          "productTableNames": {
+            "description": "收窄 product_table_name 集合；空表示三表全量",
+            "items": {}
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "pricingFlag": {
+            "format": "int32",
+            "description": "划价标记；为 1 时不返回药品行"
+          },
+          "sortMode": {
+            "description": "关键字排序模式"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊标识"
+          },
+          "sortDirection": {},
+          "pageNo": {
+            "format": "int32"
+          },
+          "organizationUnitId": {
+            "format": "int64",
+            "description": "机构单元解析入口；为空则仅依赖当前登录科室"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "excludeMedicationCategoryCodes": {
+            "description": "排除药品 medication_category_code 集合（如开立西药医嘱传 [\"4\"] 排除中草药）",
+            "items": {}
+          },
+          "keyword": {},
+          "categoryEnum": {
+            "description": "申请单选品类别过滤（检查 TEST/23、检验 PROOF/22、治疗 TREATMENT/21）"
+          },
+          "startDate": {
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "encounterId",
+          "patientId"
+        ]
+      },
+      "PrepickedProductKeyDto": {
+        "description": "PrepickedProductKeyDto",
+        "properties": {
+          "productDefinitionId": {
+            "format": "int64",
+            "description": "产品定义主键"
+          },
+          "productTableName": {
+            "description": "产品来源表名"
+          }
+        },
+        "required": [
+          "productDefinitionId",
+          "productTableName"
+        ]
+      }
+    },
+    "summary": "pageDoctorStationAdviceCatalog"
+  },
+  "doctorStationAdvice/saveDoctorStationAdviceDraftBatch": {
+    "request_schema": {
+      "$ref": "#/components/schemas/SaveDoctorStationAdviceDraftBatchRequest"
+    },
+    "components": {
+      "SaveDoctorStationAdviceDraftBatchRequest": {
+        "description": "SaveDoctorStationAdviceDraftBatchRequest",
+        "properties": {
+          "patientId": {
+            "format": "int64",
+            "description": "患者标识"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊标识"
+          },
+          "lines": {
+            "description": "批次行",
+            "items": {
+              "$ref": "#/components/schemas/DoctorStationAdviceDraftLineRequest"
+            }
+          },
+          "confirmCrossLotSkinTest": {
+            "description": "皮试跨批确认标志（IF-DOR-14）"
+          }
+        },
+        "required": [
+          "encounterId",
+          "lines",
+          "patientId"
+        ]
+      },
+      "DoctorStationAdviceDraftLineRequest": {
+        "description": "DoctorStationAdviceDraftLineRequest",
+        "properties": {
+          "lineOp": {
+            "description": "行操作：CREATE / UPDATE / DELETE"
+          },
+          "servicePayload": {
+            "$ref": "#/components/schemas/SaveServiceAdviceDraftLinePayload",
+            "description": "诊疗载荷"
+          },
+          "medicationPayload": {
+            "$ref": "#/components/schemas/SaveMedicationAdviceDraftLinePayload",
+            "description": "药品载荷"
+          },
+          "requestId": {
+            "format": "int64",
+            "description": "请求主键；UPDATE/DELETE 必填"
+          },
+          "basedOnTable": {
+            "description": "派生绑定行 based_on 表名；与 basedOnId 成对"
+          },
+          "sortNumber": {
+            "format": "int32",
+            "description": "医生站列表展示排序号（可选，小靠前）"
+          },
+          "packageId": {
+            "format": "int64",
+            "description": "组套标识；成组绑定耗材与主药 package_id 对齐"
+          },
+          "devicePayload": {
+            "$ref": "#/components/schemas/SaveDeviceAdviceDraftLinePayload",
+            "description": "耗材载荷"
+          },
+          "productTableName": {
+            "description": "产品定义表名（与 IF-DOR-11 一致）：med_medication_definition / wkf_activity_definition / adm_device_definition"
+          },
+          "basedOnId": {
+            "format": "int64",
+            "description": "派生绑定行 based_on 主键；与 basedOnTable 成对"
+          }
+        },
+        "required": [
+          "lineOp",
+          "productTableName"
+        ]
+      },
+      "SaveServiceAdviceDraftLinePayload": {
+        "description": "SaveServiceAdviceDraftLinePayload",
+        "properties": {
+          "quantity": {
+            "format": "double",
+            "description": "开立数量（账单计价）"
+          },
+          "unitCode": {
+            "description": "单位编码"
+          },
+          "contractId": {
+            "format": "int64",
+            "description": "费用性质覆盖"
+          },
+          "priorityEnum": {
+            "description": "医嘱优先级 code（加急=EM）"
+          },
+          "executionCount": {
+            "format": "int32",
+            "description": "计划执行次数"
+          },
+          "childOverridesJson": {
+            "description": "套餐子项覆盖 JSON"
+          },
+          "activityDefinitionId": {
+            "format": "int64",
+            "description": "诊疗活动定义主键"
+          },
+          "encounterDiagnosisIds": {
+            "description": "绑定就诊诊断主键有序串"
+          },
+          "performOrgId": {
+            "format": "int64",
+            "description": "执行科室"
+          }
+        }
+      },
+      "SaveMedicationAdviceDraftLinePayload": {
+        "description": "SaveMedicationAdviceDraftLinePayload",
+        "properties": {
+          "doseUnitCode": {
+            "description": "剂量单位编码"
+          },
+          "quantity": {
+            "format": "double",
+            "description": "数量"
+          },
+          "groupId": {
+            "format": "int64",
+            "description": "组号"
+          },
+          "medicationDefinitionId": {
+            "format": "int64",
+            "description": "药品定义主键"
+          },
+          "dispensePerDuration": {
+            "format": "int32",
+            "description": "用药天数"
+          },
+          "methodCode": {
+            "description": "用法编码"
+          },
+          "rateCode": {
+            "description": "频次编码"
+          },
+          "dose": {
+            "format": "double",
+            "description": "单次用量（药品）"
+          },
+          "dispenseLocationId": {
+            "format": "int64",
+            "description": "发药库位（目录已解析，暂存定价用）"
+          },
+          "unitCode": {
+            "description": "单位编码"
+          },
+          "contractId": {
+            "format": "int64",
+            "description": "费用性质覆盖"
+          },
+          "encounterDiagnosisIds": {
+            "description": "绑定就诊诊断主键有序串"
+          },
+          "skinTestFlag": {
+            "description": "是否皮试"
+          }
+        }
+      },
+      "SaveDeviceAdviceDraftLinePayload": {
+        "description": "SaveDeviceAdviceDraftLinePayload",
+        "properties": {
+          "quantity": {
+            "format": "double",
+            "description": "数量"
+          },
+          "dispenseLocationId": {
+            "format": "int64",
+            "description": "发药库位（目录已解析，暂存定价用）"
+          },
+          "unitCode": {
+            "description": "单位编码"
+          },
+          "contractId": {
+            "format": "int64",
+            "description": "费用性质覆盖"
+          },
+          "deviceDefinitionId": {
+            "format": "int64",
+            "description": "耗材定义主键"
+          },
+          "encounterDiagnosisIds": {
+            "description": "绑定就诊诊断主键有序串"
+          },
+          "performOrgId": {
+            "format": "int64",
+            "description": "执行科室"
+          }
+        }
+      }
+    },
+    "summary": "saveDoctorStationAdviceDraftBatch"
+  },
+  "doctorStationAdvice/signDoctorStationAdviceBatch": {
+    "request_schema": {
+      "$ref": "#/components/schemas/SignDoctorStationAdviceBatchRequest"
+    },
+    "components": {
+      "SignDoctorStationAdviceBatchRequest": {
+        "description": "SignDoctorStationAdviceBatchRequest",
+        "properties": {
+          "patientId": {
+            "format": "int64",
+            "description": "患者标识"
+          },
+          "signTargets": {
+            "description": "签发目标列表",
+            "items": {
+              "$ref": "#/components/schemas/DoctorStationAdviceResourceKeyDto"
+            }
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊标识"
+          },
+          "confirmCrossLotSkinTest": {
+            "description": "已确认皮试药跨批号开立（应对 EX-ORD-309）"
+          },
+          "confirmCrossLotPricing": {
+            "description": "已确认跨批次取用及分段金额（应对 EX-ORD-310）"
+          }
+        },
+        "required": [
+          "encounterId",
+          "patientId",
+          "signTargets"
+        ]
+      },
+      "DoctorStationAdviceResourceKeyDto": {
+        "description": "DoctorStationAdviceResourceKeyDto",
+        "properties": {
+          "requestId": {
+            "format": "int64",
+            "description": "聚合主键"
+          },
+          "productTableName": {
+            "description": "产品定义表名：med_medication_definition / wkf_activity_definition / adm_device_definition"
+          }
+        },
+        "required": [
+          "productTableName",
+          "requestId"
+        ]
+      }
+    },
+    "summary": "signDoctorStationAdviceBatch"
+  },
+  "doctorStationDiagnosis/getConditionDefinitionMetadata": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageConditionDefinitionRequest"
+    },
+    "components": {
+      "PageConditionDefinitionRequest": {
+        "description": "PageConditionDefinitionRequest",
+        "properties": {
+          "sortDirection": {},
+          "endDate": {
+            "format": "date-time"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "diagnosisKindCode": {
+            "description": "诊断中西医维度筛选：1=西医，2=中医；不传则不过滤来源"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "keyword": {},
+          "startDate": {
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "summary": "getConditionDefinitionMetadata"
+  },
+  "doctorStationDiagnosis/saveDoctorDiagnosis": {
+    "request_schema": {
+      "$ref": "#/components/schemas/SaveEncounterDiagnosisRequest"
+    },
+    "components": {
+      "SaveEncounterDiagnosisRequest": {
+        "description": "SaveEncounterDiagnosisRequest",
+        "properties": {
+          "patientId": {
+            "format": "int64",
+            "description": "患者标识"
+          },
+          "diagnosisChildList": {
+            "description": "诊断批次列表",
+            "items": {
+              "$ref": "#/components/schemas/SaveEncounterDiagnosisChildRequest"
+            }
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊标识"
+          }
+        },
+        "required": [
+          "diagnosisChildList",
+          "encounterId",
+          "patientId"
+        ]
+      },
+      "SaveEncounterDiagnosisChildRequest": {
+        "description": "SaveEncounterDiagnosisChildRequest",
+        "properties": {
+          "medicalTypeCode": {
+            "description": "医疗类型代码（YbMedType code；空=普通住院）"
+          },
+          "verificationStatusEnum": {
+            "format": "int32",
+            "description": "验证状态整数码；空则按已确认处理"
+          },
+          "categoryCode": {
+            "description": "诊断分类字典码"
+          },
+          "conditionCode": {
+            "description": "诊断编码"
+          },
+          "iptDiseaseTypeCode": {
+            "description": "患者疾病诊断类型代码"
+          },
+          "ybNo": {
+            "description": "医保编码"
+          },
+          "diagnosisSortNo": {
+            "format": "int32",
+            "description": "诊断排序号"
+          },
+          "conditionDefinitionId": {
+            "format": "int64",
+            "description": "诊断定义标识"
+          },
+          "conditionDefinitionName": {
+            "description": "诊断定义名称"
+          },
+          "mainDiagnosisFlag": {
+            "format": "int32",
+            "description": "主诊标记：1=主诊断，0=非主诊断"
+          },
+          "encounterDiagnosisId": {
+            "format": "int64",
+            "description": "就诊诊断关联标识；空=新增"
+          },
+          "diagnosisDesc": {
+            "description": "诊断描述"
+          },
+          "severityCode": {
+            "description": "严重程度字典码"
+          }
+        },
+        "required": [
+          "conditionCode",
+          "conditionDefinitionId",
+          "conditionDefinitionName"
+        ]
+      }
+    },
+    "summary": "saveDoctorDiagnosis"
+  },
+  "doctorStationEncounterManage/completeOutpatientEncounter": {
+    "request_schema": {
+      "$ref": "#/components/schemas/CompleteOutpatientEncounterRequest"
+    },
+    "components": {
+      "CompleteOutpatientEncounterRequest": {
+        "description": "CompleteOutpatientEncounterRequest",
+        "properties": {
+          "summary": {
+            "description": "就诊小结或摘要"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "description": "完诊时间，空则取当前时间"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "门诊就诊标识"
+          },
+          "operatorId": {
+            "format": "int64",
+            "description": "操作人主键"
+          }
+        },
+        "required": [
+          "encounterId",
+          "operatorId"
+        ]
+      }
+    },
+    "summary": "completeOutpatientEncounter"
+  },
+  "doctorStationEncounterManage/startOutpatientReception": {
+    "request_schema": {
+      "$ref": "#/components/schemas/StartOutpatientReceptionRequest"
+    },
+    "components": {
+      "StartOutpatientReceptionRequest": {
+        "description": "StartOutpatientReceptionRequest",
+        "properties": {
+          "directFromPlanned": {
+            "description": "是否由计划/分诊后直接接诊"
+          },
+          "doctorId": {
+            "format": "int64",
+            "description": "接诊医师主键（通常取当前登录医师）"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "门诊就诊标识"
+          },
+          "receptionTime": {
+            "format": "date-time",
+            "description": "接诊时间，空则服务端取当前时间"
+          },
+          "operatorId": {
+            "format": "int64",
+            "description": "操作人主键"
+          }
+        },
+        "required": [
+          "doctorId",
+          "encounterId",
+          "operatorId"
+        ]
+      }
+    },
+    "summary": "startOutpatientReception"
+  },
+  "document/create": {
+    "request_schema": {
+      "$ref": "#/components/schemas/CreateDocumentRequest"
+    },
+    "components": {
+      "CreateDocumentRequest": {
+        "description": "CreateDocumentRequest",
+        "properties": {
+          "documentTypeCode": {},
+          "patientId": {},
+          "encounterId": {},
+          "templateId": {}
+        }
+      }
+    },
+    "summary": "create"
+  },
+  "document/getContent": {
+    "request_schema": {
+      "$ref": "#/components/schemas/GetDocumentContentRequest"
+    },
+    "components": {
+      "GetDocumentContentRequest": {
+        "description": "GetDocumentContentRequest",
+        "properties": {
+          "documentTypeCode": {},
+          "patientId": {},
+          "documentId": {},
+          "encounterId": {}
+        }
+      }
+    },
+    "summary": "getContent"
+  },
+  "document/getList": {
+    "request_schema": {
+      "$ref": "#/components/schemas/QueryDocumentRequest"
+    },
+    "components": {
+      "QueryDocumentRequest": {
+        "description": "QueryDocumentRequest",
+        "properties": {
+          "documentTypeCode": {},
+          "patientId": {},
+          "pageIndex": {
+            "format": "int32"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "includeLinkedEncounters": {},
+          "encounterId": {},
+          "keyword": {},
+          "encounterIds": {
+            "items": {}
+          },
+          "status": {}
+        }
+      }
+    },
+    "summary": "getList"
+  },
+  "document/save": {
+    "request_schema": {
+      "$ref": "#/components/schemas/SaveDocumentRequest"
+    },
+    "components": {
+      "SaveDocumentRequest": {
+        "description": "SaveDocumentRequest",
+        "properties": {
+          "saveVersion": {},
+          "documentId": {},
+          "content": {}
+        }
+      }
+    },
+    "summary": "save"
+  },
+  "medicalTechExecution/batchPerformMedicalTechExecution": {
+    "components": {
+      "BatchPerformMedicalTechExecutionRequest": {
+        "description": "BatchPerformMedicalTechExecutionRequest",
+        "properties": {
+          "deviceItems": {
+            "description": "耗材勾选项",
+            "items": {
+              "$ref": "#/components/schemas/MedicalTechPerformItemDto"
+            }
+          },
+          "deviceLocationId": {
+            "description": "耗材房库位主键",
+            "format": "int64"
+          },
+          "encounterId": {
+            "description": "就诊主键",
+            "format": "int64"
+          },
+          "encounterScope": {
+            "description": "就诊类别 scope"
+          },
+          "serviceItems": {
+            "description": "诊疗勾选项",
+            "items": {
+              "$ref": "#/components/schemas/MedicalTechPerformItemDto"
+            }
+          }
+        }
+      },
+      "MedicalTechPerformItemDto": {
+        "description": "MedicalTechPerformItemDto",
+        "properties": {
+          "dispenseId": {
+            "description": "耗材发放行主键",
+            "format": "int64"
+          },
+          "requestId": {
+            "description": "请求主键",
+            "format": "int64"
+          },
+          "requestTable": {
+            "description": "请求来源表"
+          }
+        }
+      }
+    },
+    "request_schema": {
+      "$ref": "#/components/schemas/BatchPerformMedicalTechExecutionRequest"
+    },
+    "summary": "batchPerformMedicalTechExecution"
+  },
+  "medicalTechExecution/loadMedicalTechExecutionSheet": {
+    "components": {
+      "LoadMedicalTechExecutionSheetRequest": {
+        "description": "LoadMedicalTechExecutionSheetRequest",
+        "properties": {
+          "encounterId": {
+            "description": "就诊主键",
+            "format": "int64"
+          },
+          "encounterScope": {
+            "description": "就诊类别 scope"
+          },
+          "serviceCategoryCode": {
+            "description": "诊疗类目码过滤"
+          }
+        }
+      }
+    },
+    "request_schema": {
+      "$ref": "#/components/schemas/LoadMedicalTechExecutionSheetRequest"
+    },
+    "summary": "loadMedicalTechExecutionSheet"
+  },
+  "outpatientPharmacyDispense/dispenseOutpatientMedications": {
+    "request_schema": {
+      "$ref": "#/components/schemas/DispenseOutpatientMedicationsRequest"
+    },
+    "components": {
+      "DispenseOutpatientMedicationsRequest": {
+        "description": "DispenseOutpatientMedicationsRequest",
+        "properties": {
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊主键"
+          },
+          "lines": {
+            "description": "勾选发放行",
+            "items": {
+              "$ref": "#/components/schemas/DispenseMedicationLineSubmitDto"
+            }
+          }
+        },
+        "required": [
+          "encounterId",
+          "lines"
+        ]
+      },
+      "DispenseMedicationLineSubmitDto": {
+        "description": "DispenseMedicationLineSubmitDto",
+        "properties": {
+          "dispenseId": {
+            "format": "int64",
+            "description": "发放单主键"
+          }
+        }
+      }
+    },
+    "summary": "dispenseOutpatientMedications"
+  },
+  "outpatientPharmacyDispense/loadPharmacyDispensePageInit": {
+    "request_schema": {
+      "$ref": "#/components/schemas/LoadPharmacyDispensePageInitRequest"
+    },
+    "components": {
+      "LoadPharmacyDispensePageInitRequest": {
+        "description": "LoadPharmacyDispensePageInitRequest",
+        "properties": {
+          "pharmacistRoleFilterCode": {
+            "description": "已废弃；调配药师固定按药师岗与药房管辖收窄"
+          },
+          "sortDirection": {},
+          "pharmacyLocationId": {
+            "format": "int64",
+            "description": "当前药房库位主键 adm_location.id（收窄调配药师候选）"
+          },
+          "endDate": {
+            "format": "date-time"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "keyword": {},
+          "startDate": {
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "summary": "loadPharmacyDispensePageInit"
+  },
+  "outpatientPharmacyDispense/pageEncounterMedicationDispenseSlips": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageEncounterMedicationDispenseSlipsRequest"
+    },
+    "components": {
+      "PageEncounterMedicationDispenseSlipsRequest": {
+        "description": "PageEncounterMedicationDispenseSlipsRequest",
+        "properties": {
+          "tcmOnly": {
+            "description": "仅中药"
+          },
+          "endDate": {
+            "format": "date-time"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "住院就诊主键"
+          },
+          "dispenseStatusEnumIn": {
+            "description": "发放状态 code 集合",
+            "items": {}
+          },
+          "sortDirection": {},
+          "locationId": {
+            "format": "int64",
+            "description": "发药库房（库位）主键；null 表示不按库房过滤"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "keyword": {},
+          "westernOnly": {
+            "description": "仅西药"
+          },
+          "startDate": {
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "summary": "pageEncounterMedicationDispenseSlips"
+  },
+  "outpatientPharmacyDispense/savePrepareOutpatientMedicationDispense": {
+    "request_schema": {
+      "$ref": "#/components/schemas/SavePrepareOutpatientMedicationDispenseRequest"
+    },
+    "components": {
+      "SavePrepareOutpatientMedicationDispenseRequest": {
+        "description": "SavePrepareOutpatientMedicationDispenseRequest",
+        "properties": {
+          "preparerPractitionerId": {
+            "format": "int64",
+            "description": "调配药师主键"
+          },
+          "encounterId": {
+            "format": "int64",
+            "description": "就诊主键"
+          },
+          "lines": {
+            "description": "勾选待发药行",
+            "items": {
+              "$ref": "#/components/schemas/SavePrepareDispenseLineSubmitDto"
+            }
+          }
+        },
+        "required": [
+          "encounterId",
+          "lines",
+          "preparerPractitionerId"
+        ]
+      },
+      "SavePrepareDispenseLineSubmitDto": {
+        "description": "SavePrepareDispenseLineSubmitDto",
+        "properties": {
+          "quantity": {
+            "format": "double",
+            "description": "实发数量"
+          },
+          "dispenseLocationId": {
+            "format": "int64",
+            "description": "发放库房（库位）主键"
+          },
+          "traceNo": {
+            "description": "追溯码"
+          },
+          "dispenseId": {
+            "format": "int64",
+            "description": "发放单主键"
+          },
+          "lotNumber": {
+            "description": "确认批号"
+          }
+        },
+        "required": [
+          "dispenseId",
+          "dispenseLocationId",
+          "quantity"
+        ]
+      }
+    },
+    "summary": "savePrepareOutpatientMedicationDispense"
+  },
+  "outpatientSchedule/createSchedule": {
+    "request_schema": {
+      "$ref": "#/components/schemas/CreateScheduleRequest"
+    },
+    "components": {
+      "CreateScheduleRequest": {
+        "description": "CreateScheduleRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64"
+          },
+          "actors": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleActorRequest"
+            }
+          },
+          "name": {},
+          "slotProvisionTemplateId": {
+            "format": "int64"
+          },
+          "planningHorizonStart": {
+            "format": "date-time"
+          },
+          "planningHorizonEnd": {
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "actors",
+          "organizationId"
+        ]
+      },
+      "ScheduleActorRequest": {
+        "description": "ScheduleActorRequest",
+        "properties": {
+          "sortNo": {
+            "format": "int32"
+          },
+          "actorType": {
+            "format": "int32"
+          },
+          "actorId": {
+            "format": "int64"
+          }
+        },
+        "required": [
+          "actorId",
+          "actorType"
+        ]
+      }
+    },
+    "summary": "createSchedule"
+  },
+  "template/listForStation": {
+    "request_schema": {
+      "$ref": "#/components/schemas/ListTemplatesForStationRequest"
+    },
+    "components": {
+      "ListTemplatesForStationRequest": {
+        "description": "ListTemplatesForStationRequest",
+        "properties": {
+          "documentTypeCode": {},
+          "stationKind": {},
+          "enabled": {}
+        }
+      }
+    },
+    "summary": "listForStation"
+  },
+  "outpatientSchedule/provisionSlotBatch": {
+    "request_schema": {
+      "$ref": "#/components/schemas/ProvisionSlotBatchRequest"
+    },
+    "components": {
+      "ProvisionSlotBatchRequest": {
+        "description": "ProvisionSlotBatchRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64"
+          },
+          "slotTemplates": {
+            "items": {
+              "$ref": "#/components/schemas/SlotTemplateRequest"
+            }
+          },
+          "scheduleId": {
+            "format": "int64"
+          },
+          "releasePolicyId": {
+            "format": "int64"
+          }
+        },
+        "required": [
+          "organizationId",
+          "scheduleId"
+        ]
+      },
+      "SlotTemplateRequest": {
+        "description": "SlotTemplateRequest",
+        "properties": {
+          "startTime": {
+            "format": "date-time"
+          },
+          "endTime": {
+            "format": "date-time"
+          },
+          "capacity": {
+            "format": "int32"
+          }
+        },
+        "required": [
+          "endTime",
+          "startTime"
+        ]
+      }
+    },
+    "summary": "provisionSlotBatch"
+  },
+  "outpatientRegistration/payRegisterFee": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PayRegisterFeeRequest"
+    },
+    "components": {
+      "PayRegisterFeeRequest": {
+        "description": "PayRegisterFeeRequest",
+        "properties": {
+          "paymentDraftId": {
+            "format": "int64",
+            "description": "支付草稿ID"
+          },
+          "clientScanResult": {
+            "$ref": "#/components/schemas/ClientScanResultDto",
+            "description": "银联被扫 Win 回传"
+          },
+          "appointmentId": {
+            "format": "int64",
+            "description": "预约ID"
+          },
+          "paymentDetails": {
+            "description": "支付明细",
+            "items": {
+              "$ref": "#/components/schemas/PaymentDetailDto"
+            }
+          }
+        }
+      },
+      "ClientScanResultDto": {
+        "description": "ClientScanResultDto",
+        "properties": {
+          "payType": {},
+          "tradeNo": {},
+          "respMsg": {},
+          "txnAmtFen": {
+            "format": "int64"
+          },
+          "respCode": {},
+          "merTradeNo": {}
+        }
+      },
+      "PaymentDetailDto": {
+        "description": "PaymentDetailDto",
+        "properties": {
+          "accountId": {
+            "format": "int64",
+            "description": "结算账户 ID（开户后回填）"
+          },
+          "amount": {
+            "format": "double",
+            "description": "支付金额"
+          },
+          "payChannelCode": {
+            "description": "支付渠道 code"
+          }
+        }
+      }
+    },
+    "summary": "payRegisterFee"
+  },
+  "outpatientSchedule/publishSchedule": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PublishScheduleRequest"
+    },
+    "components": {
+      "PublishScheduleRequest": {
+        "description": "PublishScheduleRequest",
+        "properties": {
+          "acknowledgeConflictWarnings": {},
+          "planningHorizonStart": {
+            "format": "date-time"
+          },
+          "scheduleId": {
+            "format": "int64"
+          },
+          "planningHorizonEnd": {
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "planningHorizonEnd",
+          "planningHorizonStart",
+          "scheduleId"
+        ]
+      }
+    },
+    "summary": "publishSchedule"
+  },
+  "outpatientRegistration/preRegisterSettlement": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PreRegisterSettlementRequest"
+    },
+    "components": {
+      "PreRegisterSettlementRequest": {
+        "description": "PreRegisterSettlementRequest",
+        "properties": {
+          "insuplcAdmdvs": {
+            "description": "参保地医保区划"
+          },
+          "address": {
+            "description": "地址全文（身份证读卡等）"
+          },
+          "gender": {
+            "description": "性别"
+          },
+          "patientId": {
+            "format": "int64",
+            "description": "患者ID"
+          },
+          "idCardNo": {
+            "description": "身份证号"
+          },
+          "ybCardInfo": {
+            "description": "就诊凭证编号（医保读卡）"
+          },
+          "ybRegisterFee": {
+            "description": "挂号费是否走医保预结算"
+          },
+          "psnNo": {
+            "description": "人员编号（1101）"
+          },
+          "insutype": {
+            "description": "险种类型"
+          },
+          "birthDate": {
+            "format": "date",
+            "description": "出生日期"
+          },
+          "practitionerId": {
+            "format": "int64",
+            "description": "医生ID"
+          },
+          "medType": {
+            "description": "医疗类别，默认 11 普通门诊"
+          },
+          "organizationId": {
+            "format": "int64",
+            "description": "科室ID"
+          },
+          "phone": {
+            "description": "手机号"
+          },
+          "ybMediumType": {
+            "description": "就诊凭证类型（医保读卡）"
+          },
+          "appointmentId": {
+            "format": "int64",
+            "description": "预约ID"
+          },
+          "name": {
+            "description": "患者姓名"
+          },
+          "contractId": {
+            "format": "int64",
+            "description": "费用性质ID"
+          },
+          "serviceTypeId": {
+            "format": "int64",
+            "description": "号源类型ID"
+          },
+          "slotId": {
+            "format": "int64",
+            "description": "号源ID"
+          },
+          "ybUseAcctPay": {
+            "description": "医保预结算是否使用个人账户"
+          }
+        }
+      }
+    },
+    "summary": "preRegisterSettlement"
+  },
+  "outpatientSchedule/loadScheduleFormInit": {
+    "request_schema": {
+      "$ref": "#/components/schemas/LoadScheduleFormInitRequest"
+    },
+    "components": {
+      "LoadScheduleFormInitRequest": {
+        "description": "LoadScheduleFormInitRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64"
+          },
+          "practitionerId": {
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "summary": "loadScheduleFormInit"
+  },
+  "template/getContent": {
+    "request_schema": {
+      "$ref": "#/components/schemas/GetTemplateContentRequest"
+    },
+    "components": {
+      "GetTemplateContentRequest": {
+        "description": "GetTemplateContentRequest",
+        "properties": {
+          "templateId": {}
+        }
+      }
+    },
+    "summary": "getContent"
+  },
+  "patient/init": {
+    "request_schema": {
+      "description": "无参数方法，请求体可以为空"
+    },
+    "components": {},
+    "summary": "init"
+  },
+  "outpatientSchedule/previewPublishScheduleConflicts": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PreviewPublishScheduleConflictsRequest"
+    },
+    "components": {
+      "PreviewPublishScheduleConflictsRequest": {
+        "description": "PreviewPublishScheduleConflictsRequest",
+        "properties": {
+          "planningHorizonStart": {
+            "format": "date-time"
+          },
+          "scheduleId": {
+            "format": "int64"
+          },
+          "planningHorizonEnd": {
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "planningHorizonEnd",
+          "planningHorizonStart",
+          "scheduleId"
+        ]
+      }
+    },
+    "summary": "previewPublishScheduleConflicts"
+  },
+  "outpatientCharge/preSettleOutpatientCharges": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PreSettleOutpatientChargesRequest"
+    },
+    "components": {
+      "PreSettleOutpatientChargesRequest": {
+        "description": "PreSettleOutpatientChargesRequest",
+        "properties": {
+          "insuplcAdmdvs": {},
+          "ybMediumType": {},
+          "ybCardInfo": {},
+          "contractId": {
+            "format": "int64"
+          },
+          "gfChargeMode": {},
+          "cashierDiscountRate": {
+            "format": "double"
+          },
+          "encounterId": {
+            "format": "int64"
+          },
+          "chargeItemIds": {
+            "items": {
+              "format": "int64"
+            }
+          },
+          "psnNo": {},
+          "insutype": {},
+          "medType": {}
+        }
+      }
+    },
+    "summary": "preSettleOutpatientCharges"
+  },
+  "outpatientRegistration/loadRegisterFormInit": {
+    "request_schema": {
+      "$ref": "#/components/schemas/LoadRegisterFormInitRequest"
+    },
+    "components": {
+      "LoadRegisterFormInitRequest": {
+        "description": "LoadRegisterFormInitRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64",
+            "description": "科室ID"
+          },
+          "registrationDate": {
+            "format": "date",
+            "description": "挂号自然日"
+          },
+          "keyword": {
+            "description": "关键字"
+          },
+          "practitionerId": {
+            "format": "int64",
+            "description": "医师ID"
+          }
+        }
+      }
+    },
+    "summary": "loadRegisterFormInit"
+  },
+  "outpatientSchedule/pageSchedulesByCalendar": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageSchedulesByCalendarRequest"
+    },
+    "components": {
+      "PageSchedulesByCalendarRequest": {
+        "description": "PageSchedulesByCalendarRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64"
+          },
+          "rangeStart": {
+            "format": "date"
+          },
+          "locationId": {
+            "format": "int64"
+          },
+          "practitionerId": {
+            "format": "int64"
+          },
+          "healthcareServiceId": {
+            "format": "int64"
+          },
+          "rangeEnd": {
+            "format": "date"
+          }
+        },
+        "required": [
+          "organizationId",
+          "rangeEnd",
+          "rangeStart"
+        ]
+      }
+    },
+    "summary": "pageSchedulesByCalendar"
+  },
+  "outpatientRegistration/pageClinicRegisters": {
+    "request_schema": {
+      "$ref": "#/components/schemas/PageClinicRegistersRequest"
+    },
+    "components": {
+      "PageClinicRegistersRequest": {
+        "description": "PageClinicRegistersRequest",
+        "properties": {
+          "sortDirection": {},
+          "patientId": {
+            "format": "int64",
+            "description": "患者主键（按人查历史挂号）"
+          },
+          "endDate": {
+            "format": "date-time"
+          },
+          "pageNo": {
+            "format": "int32"
+          },
+          "dateTo": {
+            "format": "date",
+            "description": "结束日期"
+          },
+          "pageSize": {
+            "format": "int32"
+          },
+          "sortBy": {},
+          "where": {
+            "items": {}
+          },
+          "dateFrom": {
+            "format": "date",
+            "description": "开始日期"
+          },
+          "keyword": {},
+          "startDate": {
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "summary": "pageClinicRegisters"
+  },
+  "patient/createPatient": {
+    "request_schema": {
+      "$ref": "#/components/schemas/CreatePatientRequest"
+    },
+    "components": {
+      "CreatePatientRequest": {
+        "description": "CreatePatientRequest",
+        "properties": {
+          "addressProvince": {},
+          "linkTelcom": {},
+          "address": {},
+          "maritalStatusEnum": {},
+          "idCard": {},
+          "patientIdInfoList": {
+            "items": {
+              "$ref": "#/components/schemas/CreatePatientIdentifierRequest"
+            }
+          },
+          "birthDate": {
+            "format": "date-time"
+          },
+          "linkName": {},
+          "bloodRh": {
+            "format": "int32"
+          },
+          "linkRelationCode": {
+            "format": "int32"
+          },
+          "nationalityCode": {},
+          "workCompany": {},
+          "educationLevelCode": {},
+          "phone": {},
+          "addressStreet": {},
+          "name": {},
+          "addressDistrict": {},
+          "bloodAbo": {
+            "format": "int32"
+          },
+          "prfsEnum": {},
+          "deceasedDate": {
+            "format": "date-time"
+          },
+          "age": {
+            "format": "int32"
+          },
+          "genderEnum": {},
+          "activeFlag": {},
+          "addressCity": {}
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CreatePatientIdentifierRequest": {
+        "description": "CreatePatientIdentifierRequest",
+        "properties": {
+          "identifierNo": {},
+          "startTime": {},
+          "endTime": {},
+          "useEnum": {},
+          "typeCode": {}
+        }
+      }
+    },
+    "summary": "createPatient"
+  },
+  "bookingRegister/listBookableSlots": {
+    "request_schema": {
+      "$ref": "#/components/schemas/ListBookableSlotsRequest"
+    },
+    "components": {
+      "ListBookableSlotsRequest": {
+        "description": "ListBookableSlotsRequest",
+        "properties": {
+          "organizationId": {
+            "format": "int64"
+          },
+          "date": {
+            "format": "date"
+          },
+          "practitionerId": {
+            "format": "int64"
+          },
+          "healthcareServiceId": {
+            "format": "int64"
+          },
+          "scheduleId": {
+            "format": "int64"
+          }
+        },
+        "required": [
+          "date",
+          "organizationId"
+        ]
+      }
+    },
+    "summary": "listBookableSlots"
+  }
+}

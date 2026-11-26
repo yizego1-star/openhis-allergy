@@ -1,0 +1,128 @@
+.el-card {
+  --el-card-border-radius: var(--radius) !important;
+
+  background-color: hsl(var(--bg-card)) !important;
+}
+
+/* 全局表单控件：在 element-plus/dist/index.css 之后加载，同步 EP 边框变量 */
+.el-input,
+.el-textarea,
+.el-date-editor,
+.el-select,
+.el-input-number,
+.el-cascader,
+.el-autocomplete,
+.el-mention,
+.el-checkbox,
+.el-radio,
+.el-color-picker {
+  --el-border-color: hsl(var(--form-control-border));
+  --el-border-color-dark: hsl(var(--form-control-border));
+  --el-border-color-extra-light: hsl(var(--form-control-border));
+  --el-border-color-light: hsl(var(--form-control-border));
+  --el-border-color-lighter: hsl(var(--form-control-border));
+  --el-input-border-color: hsl(var(--form-control-border));
+  --el-input-hover-border-color: hsl(var(--form-control-border));
+  --el-input-height: var(--form-control-height);
+  --el-input-border-radius: var(--form-control-radius);
+}
+
+.el-select {
+  --el-border-radius-base: var(--form-control-radius);
+}
+
+/* wrapper 兜底样式（含单日期、范围、时间选择） */
+.el-input .el-input__wrapper,
+.el-select .el-select__wrapper,
+.el-date-editor.el-input__wrapper,
+.el-date-editor.el-input .el-input__wrapper,
+.el-range-editor.el-input__wrapper,
+.el-input-number .el-input__wrapper,
+.el-cascader .el-input .el-input__wrapper,
+.el-autocomplete .el-input .el-input__wrapper,
+.el-mention .el-input .el-input__wrapper {
+  box-sizing: border-box;
+  min-height: var(--form-control-height);
+  height: var(--form-control-height);
+  padding-top: 0;
+  padding-bottom: 0;
+  border-radius: var(--form-control-radius);
+}
+
+.el-select .el-select__wrapper {
+  line-height: calc(var(--form-control-height) - 2px);
+}
+
+.el-date-editor.el-input,
+.el-date-editor.el-input__wrapper {
+  height: var(--form-control-height);
+}
+
+.el-date-editor .el-range-input {
+  height: calc(var(--form-control-height) - 2px);
+  line-height: calc(var(--form-control-height) - 2px);
+}
+
+.el-textarea .el-textarea__inner {
+  border-radius: var(--form-control-radius);
+}
+
+.el-form-item .el-form-item__label {
+  line-height: var(--form-control-height);
+}
+
+/* 移除 ElButton 的默认 margin-right，使用 flex gap 时不需要 */
+.el-button {
+  margin-right: 0;
+}
+
+.form-valid-error {
+  /** select 选择器的样式 */
+  .el-select .el-select__wrapper {
+    box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+  }
+
+  /** input 选择器的样式 */
+  .el-input .el-input__wrapper,
+  .el-date-editor.el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+  }
+
+  /** radio和checkbox 选择器的样式 */
+  .el-radio .el-radio__inner,
+  .el-checkbox .el-checkbox__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button .el-checkbox-button__inner,
+  .el-radio-button .el-radio-button__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button:first-child .el-checkbox-button__inner,
+  .el-radio-button:first-child .el-radio-button__inner {
+    border-left: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button:not(:first-child) .el-checkbox-button__inner,
+  .el-radio-button:not(:first-child) .el-radio-button__inner {
+    border-left: none;
+  }
+
+  .el-textarea .el-textarea__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+}
+
+html .el-loading-mask {
+  z-index: 1000;
+}
+
+/* SelectTable 组件选中行高亮样式 */
+.el-table .row-selected {
+  background-color: hsl(var(--accent)) !important;
+}
+
+.el-table .row-selected:hover {
+  background-color: hsl(var(--accent-hover)) !important;
+}

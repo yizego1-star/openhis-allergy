@@ -1,0 +1,6 @@
+{
+  "wardBed.init": "f70893ab707f88afc9fb8ca25798323900b9bb14c8f0311f117bcfb97de3c584",
+  "outpatientPharmacyPrescriptionReview.loadPageInit": "1fdf8186721fff4f17eb0a9484877cefbb4f2b85f88c48b259ac18995a00d4b1",
+  "outpatientRefund.loadOutpatientRefundPageInit": "9b021b0001b70c06de20e5210c0d137e573bd7d121ff72b02ab68669344d3f52",
+  "inventoryWarehouseInventoryDetail.loadInventoryDetailFormInit": "1f35247249ca7758157e6a1a5fa5c40b97a11e33df4b7b652b59403679bad258"
+}

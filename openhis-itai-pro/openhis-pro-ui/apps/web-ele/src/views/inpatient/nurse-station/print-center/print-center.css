@@ -1,0 +1,320 @@
+/**
+ * 住院护士站 · 打印中心样式。
+ * 独立 CSS：避免院点构建下 SFC scoped style 生产丢失。
+ */
+
+.print-center-page {
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 6px 8px;
+}
+
+.print-center-page .inpatient-patient-info-header {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.print-center-shell {
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* —— 任务条 —— */
+.print-center-task {
+  align-items: center;
+  background: var(--el-fill-color-blank);
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+.print-center-task.is-warn {
+  background: var(--el-color-warning-light-9);
+}
+
+.print-center-task__main {
+  align-items: center;
+  color: var(--el-text-color-regular);
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 6px 8px;
+}
+
+.print-center-task__label {
+  color: var(--el-text-color-secondary);
+  flex-shrink: 0;
+}
+
+.print-center-task__doc {
+  color: var(--el-text-color-primary);
+  font-weight: 600;
+}
+
+.print-center-task__sep {
+  color: var(--el-text-color-placeholder);
+}
+
+.print-center-task__patients {
+  color: var(--el-text-color-primary);
+  max-width: 420px;
+}
+
+.print-center-task__hint {
+  color: var(--el-color-warning-dark-2);
+  font-size: 12px;
+  max-width: 360px;
+}
+
+.print-center-task__help {
+  align-items: center;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color);
+  border-radius: 50%;
+  color: var(--el-text-color-regular);
+  cursor: help;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  height: 22px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 22px;
+}
+
+/* —— 单据类型（单层浅色胶囊，可换行平铺） —— */
+.print-center-docs {
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.print-center-docs__item {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e6edf4;
+  border-radius: 16px;
+  color: #2c4054;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  gap: 5px;
+  height: 30px;
+  line-height: 1;
+  padding: 0 12px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.print-center-docs__item:hover {
+  background: var(--el-color-primary-light-9);
+  border-color: var(--el-color-primary-light-7);
+  color: var(--el-color-primary);
+}
+
+.print-center-docs__item.is-active {
+  background: var(--el-color-primary-light-9);
+  border-color: var(--el-color-primary-light-5);
+  color: var(--el-color-primary);
+  font-weight: 600;
+}
+
+.print-center-docs__label {
+  white-space: nowrap;
+}
+
+/* —— 条件工具栏 —— */
+.print-center-filters {
+  align-items: center;
+  background: #fafbfc;
+  border-bottom: 1px solid #eef2f6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.print-center-filters__left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.print-center-filters__hint {
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+}
+
+.print-center-btn.el-button {
+  border-radius: 6px;
+  font-weight: 500;
+  min-width: 72px;
+}
+
+.print-center-btn.el-button--default {
+  background: #fff;
+  border-color: #dce3eb;
+  color: #2c4054;
+}
+
+.print-center-btn.el-button--default:hover {
+  background: #f7fafc;
+  border-color: var(--el-color-primary-light-5);
+  color: var(--el-color-primary);
+}
+
+.print-center-daterange.el-date-editor {
+  --el-date-editor-daterange-width: 280px;
+  border-radius: 6px;
+  max-width: 300px;
+  width: 280px;
+}
+
+.print-center-daterange.el-date-editor .el-range-input {
+  font-size: 13px;
+}
+
+/* —— 主区表格（对齐挂号页 RegisterStyle 视觉） —— */
+.print-center-body {
+  min-height: 0;
+}
+
+.print-center-panel {
+  min-height: 0;
+  padding: 10px 12px 6px;
+}
+
+.print-center-panel__head {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.print-center-panel__count {
+  color: #4d6278;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.print-center-panel__empty {
+  min-height: 160px;
+}
+
+.print-center-panel__table {
+  min-height: 0;
+}
+
+.print-center-register-table {
+  min-height: 0;
+}
+
+.print-center-freq-switch {
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+}
+
+.print-center-freq-switch span {
+  flex-shrink: 0;
+}
+
+/* 输液贴/巡视卡内容列：覆盖挂号表 nowrap，完整展示药名 */
+.print-center-register-table .vxe-body--row:has(.print-center-cell-wrap) {
+  height: auto;
+}
+
+.print-center-register-table .vxe-body--column .vxe-cell:has(.print-center-cell-wrap) {
+  height: auto;
+  min-height: 34px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.print-center-cell-wrap {
+  display: block;
+  line-height: 1.4;
+  overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* —— 底栏 —— */
+.print-center-footer {
+  background: #fafbfc;
+  border-top: 1px solid #eef2f6;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.print-center-footer__meta {
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+}
+
+.print-center-footer__meta strong {
+  color: var(--el-color-primary);
+  font-weight: 600;
+  margin: 0 2px;
+}
+
+.print-center-footer__sep {
+  color: var(--el-text-color-placeholder);
+}
+
+.print-center-copies {
+  width: 88px;
+}
+
+.print-center-footer__print {
+  border-radius: 6px;
+  min-width: 96px;
+}
+
+/* —— 打印确认抽屉 —— */
+.print-center-confirm__meta {
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.print-center-confirm__meta strong {
+  color: var(--el-text-color-primary);
+}
+
+.print-center-confirm__hint {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.print-center-confirm__row {
+  border-bottom: 1px solid var(--el-border-color-extra-light);
+  padding: 8px 0;
+}
+
+.print-center-confirm__title {
+  color: var(--el-text-color-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.print-center-confirm__sub {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  margin-top: 2px;
+}

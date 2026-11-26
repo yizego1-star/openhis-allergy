@@ -1,0 +1,55 @@
+{
+  "name": "GUI 中程候选任务",
+  "stage": "candidate",
+  "count": 8,
+  "tasks": [
+    {
+      "task_id": "M01",
+      "title": "接诊并完成本次门诊",
+      "file": "M01-接诊并完成本次门诊.json",
+      "node_count": 3
+    },
+    {
+      "task_id": "M02",
+      "title": "从已约患者办理挂号与接诊",
+      "file": "M02-从已约患者办理挂号与接诊.json",
+      "node_count": 2
+    },
+    {
+      "task_id": "M03",
+      "title": "完成病历并提交本次检验申请",
+      "file": "M03-完成病历并提交本次检验申请.json",
+      "node_count": 2
+    },
+    {
+      "task_id": "M04",
+      "title": "结算指定处方并完成发药",
+      "file": "M04-结算指定处方并完成发药.json",
+      "node_count": 2
+    },
+    {
+      "task_id": "M05",
+      "title": "回顾本次检验报告并完诊",
+      "file": "M05-回顾本次检验报告并完诊.json",
+      "node_count": 2
+    },
+    {
+      "task_id": "M06",
+      "title": "记录护理观察、执行并交班",
+      "file": "M06-记录护理观察-执行并交班.json",
+      "node_count": 3
+    },
+    {
+      "task_id": "M07",
+      "title": "发布指定门诊号源并为患者预约",
+      "file": "M07-发布指定门诊号源并为患者预约.json",
+      "node_count": 2
+    },
+    {
+      "task_id": "M08",
+      "title": "入院登记到病区接收与首次观察",
+      "file": "M08-入院登记到病区接收与首次观察.json",
+      "node_count": 3
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+/**
+ * 中药方头（信息栏）布局。
+ * 不走 SFC scoped：关键栅格走外挂 css，避免生产抽 CSS 时标签竖排、控件拉满整行。
+ * label 颜色/字号不覆盖，沿用 Element Plus 表单默认样式。
+ */
+.tcm-rx-header__row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.tcm-rx-header .el-form-item {
+  margin-bottom: 0;
+}
+
+.tcm-rx-header .el-form-item__label {
+  white-space: nowrap;
+}
+
+/* 诊断按内容收缩，用法/频次/付数紧随其后，不拉开大空白 */
+.tcm-rx-header__item--diagnosis {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.tcm-rx-header__item--diagnosis .el-form-item__content {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.tcm-rx-header__diagnosis {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* 方头紧凑：诊断标签单行；选择诊断紧贴标签，不拉满整行
+ * 选择器加长以压过 advice-diagnosis-bind-panel.vue scoped 的 .dx-bind { flex: 1 } */
+.tcm-rx-header .tcm-rx-header__diagnosis .dx-bind {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.tcm-rx-header .tcm-rx-header__diagnosis .dx-bind__panel {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  min-height: 32px;
+  padding: 0;
+}
+
+.tcm-rx-header__diagnosis .dx-bind__chip {
+  flex: 0 0 auto;
+  max-width: none;
+}
+
+.tcm-rx-header__diagnosis .dx-bind__name {
+  max-width: 16em;
+}
+
+/* 住院：长期/临时 */
+.tcm-rx-header__therapy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 32px;
+  gap: 0;
+}
+
+.tcm-rx-header__therapy .el-radio-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  height: 32px;
+}
+
+.tcm-rx-header__therapy .el-radio {
+  margin-right: 8px;
+  height: 32px;
+}
+
+.tcm-rx-header__therapy .el-radio:last-child {
+  margin-right: 0;
+}
+
+.tcm-rx-header__therapy .el-radio__label {
+  white-space: nowrap;
+}
+
+.tcm-rx-header__item--select {
+  flex-shrink: 0;
+}
+
+.tcm-rx-header__item--select .el-select {
+  width: 100px;
+}
+
+.tcm-rx-header__item--num {
+  flex-shrink: 0;
+}
+
+.tcm-rx-header__num {
+  width: 52px;
+}
+
+.tcm-rx-header__item--check {
+  flex-shrink: 0;
+}
+
+.tcm-rx-header__item--check .el-form-item__content {
+  line-height: 32px;
+}
+
+/* 代煎：胶囊强调样式，勾选后高亮 */
+.tcm-rx-header__suffering {
+  height: 28px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--el-border-color);
+  border-radius: 14px;
+  background: var(--el-fill-color-blank);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tcm-rx-header__suffering .el-checkbox__label {
+  padding-left: 6px;
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tcm-rx-header__suffering.is-checked {
+  border-color: var(--el-color-warning);
+  background: var(--el-color-warning-light-9);
+}
+
+.tcm-rx-header__suffering.is-checked .el-checkbox__label {
+  color: var(--el-color-warning-dark-2);
+}
+
+.tcm-rx-header__suffering.is-checked .el-checkbox__inner {
+  border-color: var(--el-color-warning);
+  background-color: var(--el-color-warning);
+}

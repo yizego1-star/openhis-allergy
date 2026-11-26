@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "zxplat-ui",
+      "path": "../../../../../zxplat-ui"
+    },
+    {
+      "name": "ZXPlat",
+      "path": "../../../../../ZXPlat"
+    },
+    {
+      "name": "zxplat-clinic",
+      "path": "../../../../../zxplat-clinic"
+    },
+    {
+      "path": "../../../.."
+    }
+  ],
+  "settings": {},
+}

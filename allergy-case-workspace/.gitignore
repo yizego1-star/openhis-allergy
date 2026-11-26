@@ -1,0 +1,5 @@
+.env*.local
+patients/
+__pycache__/
+.review-runtime/
+*.zip

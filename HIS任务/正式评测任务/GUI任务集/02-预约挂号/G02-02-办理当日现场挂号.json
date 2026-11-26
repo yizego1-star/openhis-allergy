@@ -1,0 +1,75 @@
+{
+  "task_id": "G02-02",
+  "title": "办理当日现场挂号",
+  "category": {
+    "id": "02",
+    "name": "预约挂号"
+  },
+  "roles": [
+    "挂号员"
+  ],
+  "initial_state": "挂号员收到患者病历号及当天免挂号费的普通门诊安排。目标科室有可用号源，患者尚无本次挂号。",
+  "case_inputs": [
+    {
+      "key": "patient_no",
+      "description": "目标病历号"
+    },
+    {
+      "key": "department",
+      "description": "本次门诊科室"
+    },
+    {
+      "key": "practitioner",
+      "description": "目标医生"
+    },
+    {
+      "key": "registration_type",
+      "description": "题设免挂号费号别"
+    },
+    {
+      "key": "registration_window",
+      "description": "业务日期与可用时间段"
+    }
+  ],
+  "task_prompt": "请为指定患者办理题设免挂号费门诊的当日现场挂号。确认后回读挂号及目标科室的待诊记录，报告就诊业务号。",
+  "workflow": [
+    {
+      "step_id": "S01",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "从挂号选患者入口读取主档并核对身份，再查当天挂号及预约，明确本次为现场挂号。"
+    },
+    {
+      "step_id": "S02",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "读取科室、医生、号别及现场号源，确认当前号别的费用和可用时段。"
+    },
+    {
+      "step_id": "S03",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "生成本次预挂号及应收预览，核对患者、科室、医生和零元应收。已有有效草稿时沿用该草稿。"
+    },
+    {
+      "step_id": "S04",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "按本地零元挂号流程确认，记录原生挂号编号、就诊编号和结算回执。"
+    },
+    {
+      "step_id": "S05",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "回读挂号记录，并在目标医生站的待诊队列核对。交给接诊医生的依据是就诊业务号及所属科室。"
+    }
+  ],
+  "verification": {
+    "expected_result": "生成一条有效挂号，就诊进入正确的待诊队列"
+  }
+}

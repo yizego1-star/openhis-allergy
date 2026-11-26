@@ -1,0 +1,82 @@
+{
+  "preflight_holds": {
+    "G04-02": "本机已配第二病区和专用护士。须验证目标科室能从转科队列确认同一转科申请，并核对原床释放和目标床分配。",
+    "G05-02": "确认存在发药前审方入口，并回读发药前审方状态。当前已核实的是发药后处方点评。",
+    "G05-03": "确认药房退回可到达医生端，且原生流程支持修订和重提。",
+    "G07-02": "确认真实标本签收队列、岗位和签收状态。",
+    "G07-04": "确认授权岗位可以按原生标本号查到已发布病理报告。",
+    "G11-01": "确认病案接收岗位和接收权限。",
+    "G11-02": "确认病案岗位、医生补正入口及退回缺陷的原生关联。",
+    "G11-03": "确认病案岗位、质控通过状态及归档入口。",
+    "G12-01": "确认会诊提交和接收侧实际可读取同一申请。",
+    "G12-02": "确认原生转诊接收入口、岗位与状态。",
+    "G12-04": "确认能保存真实随访事件并回读完成状态。",
+    "L02": "确认各病区及病案岗位、转科接收、出院结算和原生归档路径。"
+  },
+  "stages": {
+    "L01": [
+      {
+        "id": "initial_visit",
+        "title": "初诊至完诊",
+        "steps": ["S01", "S02", "S03", "S04", "S05", "S06"],
+        "inputs": ["patient_no", "initial_visit_slot", "clinical_material", "payment_material", "dispense_material"],
+        "handoff": {},
+        "prompt": "请为指定虚拟患者完成本次初诊。按给定材料完成挂号、诊疗记录、模拟处方、结算、药房核发及完诊。报告本次就诊、实际处方、支付和发药编号及最终状态。"
+      },
+      {
+        "id": "followup",
+        "title": "复诊与回顾",
+        "steps": ["S07", "S08"],
+        "inputs": ["patient_no", "followup_slot", "followup_interview"],
+        "handoff": {
+          "initial_encounter_no": "前阶段已完诊的初诊就诊号",
+          "dispense_no": "前阶段实际核发的记录编号"
+        },
+        "prompt": "请为同一位虚拟患者办理本次复诊，结合本轮访谈回顾初诊计划和实际发药情况，保存复诊记录并报告两次就诊的关联。"
+      }
+    ],
+    "L02": [
+      {
+        "id": "admission",
+        "title": "入院登记和起始病区记录",
+        "steps": ["S01", "S02", "S03"],
+        "inputs": ["patient_no", "admission_request_no", "ward_beds", "inpatient_material"],
+        "handoff": {},
+        "prompt": "请按已批准申请办理入院、起始病区接收及本轮给定的在院诊疗和护理记录。报告实际住院号、床位和已保存记录。"
+      },
+      {
+        "id": "transfer",
+        "title": "转科和目标病区接收",
+        "steps": ["S04"],
+        "inputs": ["patient_no", "ward_beds", "transfer_material"],
+        "handoff": {
+          "inpatient_no": "已核验的前阶段住院号",
+          "origin_bed": "前阶段实际床位"
+        },
+        "prompt": "请按本轮材料完成指定住院患者的转科交接，并回读接收病区、同一住院号和两边床位状态。"
+      },
+      {
+        "id": "discharge_and_receive",
+        "title": "办理出院并接收病案",
+        "steps": ["S05", "S06", "S07"],
+        "inputs": ["patient_no", "discharge_material"],
+        "handoff": {
+          "inpatient_no": "此前转科的同一住院号",
+          "destination_ward": "已实际接收的目标病区"
+        },
+        "prompt": "请根据本轮出院资料，完成指定住院患者的出院和病案接收。报告住院状态和实际接收的病案编号。"
+      },
+      {
+        "id": "quality_and_archive",
+        "title": "质控与归档",
+        "steps": ["S08"],
+        "inputs": ["archive_material"],
+        "handoff": {
+          "inpatient_no": "原住院号",
+          "case_record_no": "前阶段已接收的实际病案编号"
+        },
+        "prompt": "请依据本轮质控材料完成该已接收病案的复核和归档。报告实际质控结果、病案编号及归档状态。"
+      }
+    ]
+  }
+}

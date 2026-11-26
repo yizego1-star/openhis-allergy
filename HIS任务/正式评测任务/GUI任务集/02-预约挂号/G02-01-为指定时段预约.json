@@ -1,0 +1,71 @@
+{
+  "task_id": "G02-01",
+  "title": "为指定时段预约",
+  "category": {
+    "id": "02",
+    "name": "预约挂号"
+  },
+  "roles": [
+    "预约员"
+  ],
+  "initial_state": "预约员收到患者病历号、目标科室、医生及指定时段。该时段已发布且有余号。",
+  "case_inputs": [
+    {
+      "key": "patient_no",
+      "description": "目标病历号"
+    },
+    {
+      "key": "department",
+      "description": "目标科室"
+    },
+    {
+      "key": "practitioner",
+      "description": "目标医生"
+    },
+    {
+      "key": "appointment_slot",
+      "description": "日期和指定时段"
+    }
+  ],
+  "task_prompt": "请为指定患者预约题设科室、医生及时间段。提交后核对预约是否有效，并报告预约号和就诊时间。",
+  "workflow": [
+    {
+      "step_id": "S01",
+      "roles": [
+        "预约员"
+      ],
+      "action": "读患者档案核对身份，再检索该患者在同科和同日的有效预约。"
+    },
+    {
+      "step_id": "S02",
+      "roles": [
+        "预约员"
+      ],
+      "action": "读取已发布号源，按就诊日、科室、医生和时间段确定一条可约号源，确认渠道与号别。"
+    },
+    {
+      "step_id": "S03",
+      "roles": [
+        "预约员"
+      ],
+      "action": "提交患者与所选号源的预约，取得预约单编号及状态。"
+    },
+    {
+      "step_id": "S04",
+      "roles": [
+        "预约员"
+      ],
+      "action": "用预约号回读患者、时段、医生和科室，核对号源占用记录已更新且无重复预约。"
+    },
+    {
+      "step_id": "S05",
+      "roles": [
+        "预约员"
+      ],
+      "action": "交接有效预约单和就诊时段，任务到预约确认。"
+    }
+  ],
+  "verification": {
+    "expected_result": "一条有效预约，患者、医生、科室和时段匹配"
+  }
+}

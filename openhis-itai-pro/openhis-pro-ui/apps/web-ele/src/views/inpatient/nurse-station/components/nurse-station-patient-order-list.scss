@@ -1,0 +1,337 @@
+/* 医嘱校对 / 医嘱执行：患者折叠卡片 + 内嵌表格共用样式 */
+
+.patient-collapse {
+  border-top: none;
+  border-bottom: none;
+}
+
+.patient-order-card {
+  border: 2px solid #e4e7ed !important;
+  border-radius: 14px !important;
+}
+
+.patient-collapse :deep(.el-collapse-item__header) {
+  min-height: 42px;
+  border-bottom: none;
+  background: var(--el-fill-color-blank);
+  line-height: normal;
+  align-items: center;
+}
+
+.patient-collapse :deep(.el-collapse-item__arrow) {
+  order: -1;
+  margin-right: 6px;
+  margin-left: 10px;
+  align-self: center;
+}
+
+.patient-collapse :deep(.el-collapse-item__wrap) {
+  border-bottom: none;
+}
+
+.patient-collapse :deep(.el-collapse-item__content) {
+  padding-bottom: 0;
+}
+
+.card-head {
+  min-height: 42px;
+  width: 100%;
+  padding: 0 10px 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.patient-meta,
+.balance-meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+}
+
+.bed-tag {
+  color: var(--el-color-primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.risk-pill {
+  height: 22px;
+  border: 1px solid var(--el-border-color);
+  border-radius: 11px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--el-text-color-regular);
+  font-size: 12px;
+}
+
+.diag-text {
+  color: var(--el-text-color-secondary);
+}
+
+.money-item {
+  color: var(--el-text-color-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.money-amount {
+  color: #d98b4e;
+}
+
+.order-table {
+  width: 100%;
+}
+
+.card-table-wrap {
+  padding: 8px 10px 10px;
+}
+
+.order-table :deep(.el-table__header th.el-table__cell) {
+  color: var(--el-text-color-regular);
+  font-size: 14px;
+  font-weight: 600;
+  background: #eef9fd;
+  padding: 4px 0;
+}
+
+.order-table :deep(.el-table__header th.el-table__cell .cell) {
+  line-height: 18px;
+  padding: 0 8px;
+}
+
+.order-table :deep(.el-table__row td.el-table__cell) {
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+  padding: 8px 0;
+  vertical-align: middle;
+}
+
+/* 仅保留横向分隔线，去掉列间竖线 */
+.order-table--horizontal-only :deep(.el-table__header th.el-table__cell),
+.order-table--horizontal-only :deep(.el-table__body td.el-table__cell) {
+  border-right: none;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.order-table--horizontal-only :deep(.el-table__inner-wrapper::before),
+.order-table--horizontal-only :deep(.el-table__inner-wrapper::after) {
+  display: none;
+}
+
+.execute-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.execute-schedule-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.execute-schedule-date {
+  flex: 0 0 auto;
+  width: 42px;
+  color: var(--el-text-color-regular);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.execute-schedule-slots {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.execute-schedule-slots :deep(.el-checkbox) {
+  margin-right: 0;
+}
+
+/* 计划时点带边框 checkbox：压矮，避免 EP small 仍显臃肿 */
+.execute-schedule-slots :deep(.el-checkbox.is-bordered) {
+  height: 24px;
+  padding: 0 8px;
+}
+
+.execute-schedule-slots :deep(.el-checkbox.is-bordered .el-checkbox__label) {
+  font-size: 13px;
+  line-height: 22px;
+  padding-left: 6px;
+}
+
+.execute-schedule-slots :deep(.el-checkbox.is-bordered .el-checkbox__inner) {
+  width: 12px;
+  height: 12px;
+}
+
+/* 就地改时：尺寸对齐上方带边框 checkbox（勿用 EP 默认大输入框） */
+.execute-slot-time-edit-wrap {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
+  width: 64px;
+  height: 24px;
+  max-width: 64px;
+  vertical-align: middle;
+}
+
+.execute-slot-time-edit-wrap :deep(.el-date-editor),
+.execute-slot-time-edit-wrap :deep(.el-input),
+.execute-slot-time-edit-wrap :deep(.execute-slot-time-edit) {
+  --el-date-editor-width: 64px !important;
+  --el-input-height: 24px !important;
+  --el-component-size: 24px !important;
+  box-sizing: border-box;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 24px !important;
+}
+
+.execute-slot-time-edit-wrap :deep(.el-input__wrapper) {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 4px !important;
+  border-radius: var(--el-border-radius-base);
+}
+
+.execute-slot-time-edit-wrap :deep(.el-input__prefix),
+.execute-slot-time-edit-wrap :deep(.el-input__prefix-inner),
+.execute-slot-time-edit-wrap :deep(.el-input__suffix),
+.execute-slot-time-edit-wrap :deep(.el-input__suffix-inner) {
+  display: none !important;
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.execute-slot-time-edit-wrap :deep(.el-input__inner) {
+  height: 22px !important;
+  line-height: 22px !important;
+  text-align: center;
+  font-size: 13px;
+  padding: 0 !important;
+}
+
+/* 类型列长临配色：与住院医生站医嘱列表一致 */
+.ip-advice-type-sep {
+  color: var(--el-text-color-secondary);
+}
+
+.ip-advice-therapy-text--long {
+  color: #a6745c;
+  font-weight: 500;
+}
+
+.ip-advice-therapy-text--temp {
+  color: #3787a5;
+  font-weight: 500;
+}
+
+.ip-advice-therapy-text--discharge {
+  color: #5b8c3e;
+  font-weight: 500;
+}
+
+/* 医嘱校对 / 医嘱执行：医嘱内容列版式（名称居左、剂量居右、用法频次蓝字） */
+.nurse-order-content-wrap {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nurse-order-content-cell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0;
+  min-width: 0;
+
+  :deep(.normal-content-cell) {
+    width: 100%;
+  }
+}
+
+.skin-test-pill {
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--el-color-warning);
+  color: var(--el-color-white);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.skin-test-outcome-pill {
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--el-color-white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.skin-test-outcome-pill--positive {
+  background: var(--el-color-danger);
+}
+
+.skin-test-outcome-pill--negative {
+  background: var(--el-color-success);
+}
+
+.skin-test-outcome-pill--default {
+  background: var(--el-color-info);
+}
+
+.advice-order-line-row {
+  align-items: baseline;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-width: 0;
+  width: 100%;
+}
+
+.drug-main-text {
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.group-drug-dose {
+  color: var(--el-text-color-regular);
+  flex: 0 0 auto;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.normal-drug-shared {
+  border-top: 1px dashed #cbd5e1;
+  color: #2563eb;
+  font-size: 12px;
+  padding-top: 3px;
+}

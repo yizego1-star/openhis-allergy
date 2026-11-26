@@ -1,0 +1,2614 @@
+/**
+ * Tiptap / ProseMirror ???????????
+ * ??????? script ? import ??? SCSS????? Vue ? :deep()??????????????????
+ * @see https://tiptap.dev/docs/ui-components/templates/simple-editor
+ */
+@use '../../fillable-field/styles/fillable-field';
+
+.simple-editor--layout-locked .simple-editor__toolbar {
+  /* ????????/????????????????? */
+  opacity: 0.98;
+}
+
+.simple-editor__meta-chip--layout-locked {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.simple-editor {
+  /*
+   * 屏打默认对齐 Word 常用：A4、页边距 15mm、宋体小四、标题 16pt。
+   * 行距：工具栏「1.5 倍」落地为 2.33（小四约 28pt）；CSS 写 1.5 对宋体看起来像单倍。
+   * 国标 25.4/31.8 仅工具栏「打印标准」预设。
+   */
+  --simple-editor-border: #e5e7eb;
+  --simple-editor-bg: #ffffff;
+  --simple-editor-radius: 10px;
+  --simple-editor-toolbar-bg: #f8fafc;
+  --simple-editor-canvas-bg: #d8dee8;
+  --simple-editor-a4-w: 210mm;
+  --simple-editor-a4-min-h: 297mm;
+  --simple-editor-margin-top: 15mm;
+  --simple-editor-margin-right: 15mm;
+  --simple-editor-margin-bottom: 15mm;
+  --simple-editor-margin-left: 15mm;
+  --simple-editor-font-family: SimSun, 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif;
+  --simple-editor-body-size: 12pt;
+  --simple-editor-title-size: 16pt;
+  --simple-editor-line-height: 2.33;
+  /* 页眉下沿 / 页脚上沿：Word 1 磅实线，与 PDF setLineWidth(1pt) 对齐 */
+  --simple-editor-chrome-rule: 1pt;
+  --simple-editor-chrome-rule-color: #111;
+
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--simple-editor-border);
+  border-radius: var(--simple-editor-radius);
+  background: var(--simple-editor-bg);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  overflow: hidden;
+}
+
+/* ???????ProseMirror Decoration? */
+.ProseMirror .emr-find-result {
+  background-color: rgb(254 240 138 / 70%);
+  border-radius: 2px;
+}
+
+.ProseMirror .emr-find-result--current {
+  background-color: rgb(253 186 116 / 90%);
+  outline: 1px solid #f97316;
+}
+
+.simple-editor__toolbar {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0;
+  min-height: 0;
+  overflow: visible;
+  border-bottom: 1px solid #c8c6c4;
+  background: #f3f2f1;
+}
+
+/* ---- 文书收起：快速访问工具栏 (QAT) ---- */
+.simple-editor__qat {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px 4px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: #f3f2f1;
+  scrollbar-width: thin;
+}
+
+.simple-editor__toolbar-compact-group,
+.simple-editor__qat .simple-editor__toolbar-compact-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1px;
+}
+
+.simple-editor__toolbar-compact-sep,
+.simple-editor__qat .simple-editor__toolbar-compact-sep {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 1px;
+  margin: 5px 4px;
+  background: #c8c6c4;
+}
+
+.simple-editor__toolbar-compact-select {
+  flex-shrink: 0;
+}
+
+.simple-editor__qat-expand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #323130;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.simple-editor__qat-expand:hover {
+  background: #edebe9;
+  border-color: #c8c6c4;
+}
+
+/* ---- 完整 Ribbon 外壳 ---- */
+.simple-editor__ribbon-shell {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.simple-editor__ribbon-top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 8px 0 4px;
+  background: #f3f2f1;
+  border-bottom: 1px solid #edebe9;
+}
+
+.simple-editor__ribbon-top-right {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.simple-editor__ribbon-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #605e5c;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.simple-editor__ribbon-collapse:hover {
+  background: #edebe9;
+  color: #323130;
+}
+
+.simple-editor__save-status--compact {
+  flex-shrink: 0;
+}
+
+.simple-editor__ribbon-tabs {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 0;
+  min-height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.simple-editor__ribbon-tab {
+  position: relative;
+  margin: 0;
+  padding: 5px 14px 6px;
+  border: none;
+  background: transparent;
+  color: #323130;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0;
+}
+
+.simple-editor__ribbon-tab:hover {
+  color: #185abd;
+  background: rgb(255 255 255 / 55%);
+}
+
+.simple-editor__ribbon-tab.is-active {
+  color: #185abd;
+  font-weight: 600;
+  background: #fff;
+}
+
+.simple-editor__ribbon-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #185abd;
+}
+
+.simple-editor__ribbon {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 94px;
+  min-height: 94px;
+  max-height: 94px;
+  padding: 4px 6px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+.simple-editor__ribbon-group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.simple-editor__ribbon-group--fill {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 240px;
+  align-items: center;
+}
+
+.simple-editor__ribbon-group--fill .simple-editor__ribbon-group-body {
+  justify-content: flex-start;
+  width: auto;
+}
+
+.simple-editor__ribbon-group-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  height: 68px;
+  min-height: 68px;
+  max-height: 68px;
+  overflow: visible;
+}
+
+.simple-editor__ribbon-group-label {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 16px;
+  margin-top: 2px;
+  color: #605e5c;
+  font-size: 11px;
+  line-height: 16px;
+  user-select: none;
+  text-align: center;
+}
+
+.simple-editor__ribbon-sep {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 1px;
+  margin: 4px 2px 18px;
+  background: #edebe9;
+}
+
+.simple-editor__ribbon-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  max-height: 68px;
+}
+
+.simple-editor__ribbon-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 1px;
+}
+
+.simple-editor__ribbon-select {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  min-width: 72px;
+  padding: 0 6px 0 8px;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  background: #fff;
+  color: #323130;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.simple-editor__ribbon-select:hover:not(:disabled) {
+  border-color: #323130;
+  background: #fff;
+}
+
+.simple-editor__ribbon-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.simple-editor__ribbon-select .el-icon {
+  margin-left: 2px;
+  font-size: 11px;
+  color: #605e5c;
+}
+
+.simple-editor__ribbon-select--sm {
+  min-width: 52px;
+}
+
+.simple-editor__ribbon-select--md {
+  min-width: 80px;
+}
+
+.simple-editor__ribbon-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #323130;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simple-editor__ribbon-icon:hover:not(:disabled) {
+  background: #edebe9;
+}
+
+.simple-editor__ribbon-icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.simple-editor__ribbon-icon.is-active {
+  background: #c7e0f4;
+  color: #185abd;
+}
+
+.simple-editor__ribbon-cmd {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  min-width: 52px;
+  height: 68px;
+  max-height: 68px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #323130;
+  font-size: 11px;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.simple-editor__ribbon-cmd:hover:not(:disabled) {
+  background: #edebe9;
+}
+
+.simple-editor__ribbon-cmd:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.simple-editor__ribbon-cmd.is-active {
+  background: #c7e0f4;
+  color: #185abd;
+}
+
+.simple-editor__ribbon-cmd .el-icon {
+  font-size: 22px;
+  color: #4b5563;
+}
+
+.simple-editor__ribbon-cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 10px;
+  align-content: center;
+  box-sizing: border-box;
+  height: 56px;
+  max-height: 56px;
+}
+
+.simple-editor__ribbon-cmd-flat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  min-width: 0;
+  padding: 0 8px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.simple-editor__ribbon-cmd-flat:hover:not(:disabled) {
+  background: #e8eaed;
+}
+
+.simple-editor__ribbon-cmd-flat:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.simple-editor__ribbon-cmd-flat .el-icon {
+  font-size: 16px;
+  color: #4b5563;
+}
+
+/* Word 样式库 */
+.simple-editor__style-gallery {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 2px;
+  box-sizing: border-box;
+  width: auto;
+  height: 64px;
+  min-height: 64px;
+  max-height: 64px;
+  padding: 2px 3px;
+  border: 1px solid #edebe9;
+  border-radius: 2px;
+  background: #faf9f8;
+}
+
+.simple-editor__style-card {
+  display: inline-flex;
+  flex: 0 0 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  height: 100%;
+  min-height: 0;
+  padding: 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: #fff;
+  color: #323130;
+  cursor: pointer;
+  user-select: none;
+}
+
+.simple-editor__style-card:hover:not(:disabled) {
+  border-color: #c8c6c4;
+  background: #fff;
+}
+
+.simple-editor__style-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.simple-editor__style-card.is-active {
+  border-color: #185abd;
+  box-shadow: inset 0 0 0 1px #185abd;
+  background: #fff;
+}
+
+.simple-editor__style-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.simple-editor__style-card--h1 .simple-editor__style-card-title {
+  font-size: 13px;
+}
+
+.simple-editor__style-card--h2 .simple-editor__style-card-title {
+  font-size: 12px;
+}
+
+.simple-editor__style-card-tag {
+  color: #a19f9d;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (max-width: 1680px) {
+  .simple-editor__qat {
+    padding: 4px 6px;
+  }
+
+  .simple-editor__qat-expand span {
+    display: none;
+  }
+
+  .simple-editor__ribbon-group {
+    padding: 0 6px;
+  }
+
+  .simple-editor__ribbon-group--fill {
+    max-width: 210px;
+  }
+
+  .simple-editor__style-card {
+    flex-basis: 46px;
+    width: 46px;
+    min-width: 46px;
+    max-width: 46px;
+  }
+
+  .simple-editor__ribbon-cmd {
+    min-width: 46px;
+    padding: 4px 4px;
+    font-size: 10px;
+  }
+}
+
+.simple-editor__toolbar-spacer {
+  flex: 0 0 0;
+  min-width: 0;
+}
+
+/* ---- page papers / header-footer (Word-like) ---- */
+.simple-editor {
+  --simple-editor-page-gap: 22px;
+  --simple-editor-corner-top: 25.4mm;
+  --simple-editor-corner-right: 31.8mm;
+  --simple-editor-corner-bottom: 25.4mm;
+  --simple-editor-corner-left: 31.8mm;
+}
+
+.simple-editor__papers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--simple-editor-page-gap);
+  pointer-events: none;
+}
+
+.simple-editor__paper {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--simple-editor-a4-min-h);
+  pointer-events: none;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 12%);
+  background-image:
+    linear-gradient(#b0b8c4, #b0b8c4), linear-gradient(#b0b8c4, #b0b8c4),
+    linear-gradient(#b0b8c4, #b0b8c4), linear-gradient(#b0b8c4, #b0b8c4),
+    linear-gradient(#b0b8c4, #b0b8c4), linear-gradient(#b0b8c4, #b0b8c4),
+    linear-gradient(#b0b8c4, #b0b8c4), linear-gradient(#b0b8c4, #b0b8c4);
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+  background-size:
+    16px 1px,
+    1px 16px,
+    16px 1px,
+    1px 16px,
+    16px 1px,
+    1px 16px,
+    16px 1px,
+    1px 16px;
+  background-position:
+    left calc(var(--simple-editor-corner-left) - 18px) top
+      calc(var(--simple-editor-corner-top) - 2px),
+    left calc(var(--simple-editor-corner-left) - 2px) top
+      calc(var(--simple-editor-corner-top) - 18px),
+    right calc(var(--simple-editor-corner-right) - 18px) top
+      calc(var(--simple-editor-corner-top) - 2px),
+    right calc(var(--simple-editor-corner-right) - 2px) top
+      calc(var(--simple-editor-corner-top) - 18px),
+    left calc(var(--simple-editor-corner-left) - 18px) bottom
+      calc(var(--simple-editor-corner-bottom) - 2px),
+    left calc(var(--simple-editor-corner-left) - 2px) bottom
+      calc(var(--simple-editor-corner-bottom) - 18px),
+    right calc(var(--simple-editor-corner-right) - 18px) bottom
+      calc(var(--simple-editor-corner-bottom) - 2px),
+    right calc(var(--simple-editor-corner-right) - 2px) bottom
+      calc(var(--simple-editor-corner-bottom) - 18px);
+}
+
+.simple-editor__page-header,
+.simple-editor__page-footer {
+  position: absolute;
+  left: var(--simple-editor-margin-left);
+  right: var(--simple-editor-margin-right);
+  z-index: 1;
+  overflow: visible;
+  font-size: 9pt;
+  line-height: 1.4;
+  color: #64748b;
+  text-align: center;
+  white-space: pre-wrap;
+  text-overflow: clip;
+  pointer-events: none;
+}
+
+.simple-editor__page-header {
+  top: 0;
+  height: auto;
+  min-height: var(--simple-editor-corner-top);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 8px 0 4px;
+}
+
+.simple-editor__page-footer {
+  bottom: 0;
+  height: auto;
+  min-height: var(--simple-editor-corner-bottom);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 6px 0 4px;
+}
+
+/*
+ * 页眉下沿、页脚上沿 1 磅实线（病历纸面）。
+ * 不用 border 画在盒子上：编辑态会把 header 铺满纸宽，线须仍对齐正文左右边距。
+ */
+.simple-editor__page-header::before,
+.simple-editor__page-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.simple-editor__page-header::before {
+  bottom: 0;
+  border-bottom: var(--simple-editor-chrome-rule) solid var(--simple-editor-chrome-rule-color);
+}
+
+.simple-editor__page-footer::before {
+  top: 0;
+  border-top: var(--simple-editor-chrome-rule) solid var(--simple-editor-chrome-rule-color);
+}
+
+.simple-editor--chrome-editing .simple-editor__page-header::before,
+.simple-editor__page-header.simple-editor__page-band--editing::before,
+.simple-editor--chrome-editing .simple-editor__page-footer::before,
+.simple-editor__page-footer.simple-editor__page-band--editing::before {
+  left: var(--simple-editor-margin-left);
+  right: var(--simple-editor-margin-right);
+}
+
+.simple-editor__page-band-inner {
+  display: flow-root;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 1.35em;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  caret-color: #111827;
+}
+
+/*
+ * 页眉/页脚按行包 div：第三行姓名·病房·床位 / 住院号用 float。
+ * 子 div 若非 BFC，float 高度会被算成 0，壳高偏矮 → 正文顶边（黑线）压过页眉字（医生站有患者值时尤甚）。
+ */
+.simple-editor__page-band-inner > div {
+  display: flow-root;
+  max-width: 100%;
+}
+
+.simple-editor__page-header .simple-editor__page-band-inner [style*='float:left'],
+.simple-editor__page-header .simple-editor__page-band-inner [style*='float: left'],
+.simple-editor__page-header .simple-editor__page-band-inner [style*='float:right'],
+.simple-editor__page-header .simple-editor__page-band-inner [style*='float: right'] {
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.simple-editor--chrome-editable .simple-editor__page-header,
+.simple-editor--chrome-editable .simple-editor__page-footer {
+  cursor: text;
+}
+
+.simple-editor--chrome-editing .simple-editor__papers {
+  z-index: 2;
+  /* ??????? paper-stack::after????/???? */
+  pointer-events: none;
+}
+
+/* ?????????????????? contentEditable ?? */
+.simple-editor--chrome-editing .simple-editor__paper-stack {
+  position: relative;
+}
+
+.simple-editor--chrome-editing .simple-editor__paper-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: default;
+}
+
+.simple-editor--chrome-editing .simple-editor__page-header,
+.simple-editor--chrome-editing .simple-editor__page-footer {
+  pointer-events: auto;
+  cursor: text;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  overflow: visible;
+  white-space: pre-wrap;
+  text-overflow: clip;
+}
+
+.simple-editor--chrome-editing .simple-editor__page-header {
+  top: 0;
+  height: auto;
+  min-height: var(--simple-editor-corner-top);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8px var(--simple-editor-margin-right) 8px var(--simple-editor-margin-left);
+  box-sizing: border-box;
+}
+
+.simple-editor--chrome-editing .simple-editor__page-footer {
+  bottom: 0;
+  height: auto;
+  min-height: var(--simple-editor-corner-bottom);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8px var(--simple-editor-margin-right) 4px var(--simple-editor-margin-left);
+  box-sizing: border-box;
+}
+
+.simple-editor--chrome-editing .ProseMirror {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.simple-editor__page-band--editing {
+  z-index: 3;
+  overflow: visible;
+  box-sizing: border-box;
+  min-height: 28px;
+  color: #111827;
+  white-space: pre-wrap;
+  text-overflow: clip;
+  outline: none;
+  border: none;
+  background: transparent;
+  caret-color: #111827;
+  pointer-events: auto;
+}
+
+.simple-editor__page-header.simple-editor__page-band--editing {
+  top: 0;
+  height: auto !important;
+  min-height: var(--simple-editor-corner-top);
+  max-height: none;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8px var(--simple-editor-margin-right) 8px var(--simple-editor-margin-left);
+}
+
+.simple-editor__page-footer.simple-editor__page-band--editing {
+  bottom: 0;
+  height: auto !important;
+  min-height: var(--simple-editor-corner-bottom);
+  max-height: none;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8px var(--simple-editor-margin-right) 4px var(--simple-editor-margin-left);
+}
+
+.simple-editor__page-band--editing::after {
+  content: attr(data-chrome-label);
+  position: absolute;
+  left: var(--simple-editor-margin-left);
+  z-index: 4;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  line-height: 14px;
+  color: #8c8c8c;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.simple-editor__page-header.simple-editor__page-band--editing::after {
+  top: calc(100% + 3px);
+}
+
+.simple-editor__page-footer.simple-editor__page-band--editing::after {
+  bottom: calc(100% + 3px);
+}
+
+.simple-editor__page-band--echo {
+  opacity: 0.55;
+}
+
+.simple-editor__chrome-field {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 1px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  color: #111827;
+  font: inherit;
+  line-height: 1.35;
+  vertical-align: baseline;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.simple-editor__chrome-logo-row {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  overflow: visible;
+  text-align: left;
+}
+
+.simple-editor__chrome-logo-row .simple-editor__chrome-img {
+  z-index: 2;
+  margin: 0;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.simple-editor__chrome-img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 2px;
+  vertical-align: middle;
+  object-fit: contain;
+  outline: 1px solid transparent;
+}
+
+.simple-editor__chrome-img:active,
+.simple-editor__chrome-img--dragging {
+  cursor: grabbing;
+  opacity: 0.55;
+}
+
+.simple-editor__chrome-img:not([width]) {
+  max-height: 48px;
+  max-width: min(60%, 200px);
+}
+
+.simple-editor__chrome-img--selected,
+.simple-editor__chrome-img:hover {
+  outline-color: var(--el-color-primary, #409eff);
+}
+
+.simple-editor__chrome-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+
+.simple-editor__chrome-bar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.simple-editor__chrome-bar-hint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ?????? + ???? */
+.simple-editor__body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.simple-editor__sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 220px;
+  min-height: 0;
+  padding: 10px 10px 12px;
+  border-right: 1px solid var(--simple-editor-border);
+  background: #f8fafc;
+  overflow: auto;
+}
+
+.simple-editor__sidebar-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.simple-editor__sidebar-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+.simple-editor__sidebar-search {
+  margin-bottom: 8px;
+}
+
+.simple-editor__sidebar-empty {
+  padding: 12px 4px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.simple-editor__meta-group {
+  margin-bottom: 8px;
+}
+
+.simple-editor__meta-group-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.simple-editor__meta-group-caret {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.simple-editor__meta-group-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.simple-editor__meta-group-count {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.simple-editor__meta-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 4px;
+}
+
+.simple-editor__meta-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #111827;
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+
+.simple-editor__meta-chip:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.simple-editor__meta-chip-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.simple-editor__meta-chip-badge {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.simple-editor__main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.simple-editor__content {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--simple-editor-canvas-bg);
+  padding: 16px 20px;
+  border: none;
+}
+
+/* 文书填写：纸面右侧空白区轻量展示 Tab / Shift+Tab 提示 */
+.simple-editor__fillable-rail-anchor {
+  position: sticky;
+  top: 24px;
+  z-index: 7;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.simple-editor--surface-document .simple-editor__fillable-rail-anchor > aside {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--simple-editor-a4-w) / 2 + 16px);
+  right: auto;
+}
+
+/* ??????????????????? */
+.simple-editor__ruler {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  width: var(--simple-editor-a4-w);
+  height: 18px;
+  margin: 0 auto 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--simple-editor-margin-left) - 1px),
+      #60a5fa calc(var(--simple-editor-margin-left) - 1px),
+      #60a5fa var(--simple-editor-margin-left),
+      transparent var(--simple-editor-margin-left)
+    ),
+    linear-gradient(
+      to left,
+      transparent 0,
+      transparent calc(var(--simple-editor-margin-right) - 1px),
+      #60a5fa calc(var(--simple-editor-margin-right) - 1px),
+      #60a5fa var(--simple-editor-margin-right),
+      transparent var(--simple-editor-margin-right)
+    ),
+    repeating-linear-gradient(to right, #94a3b8 0, #94a3b8 1px, transparent 1px, transparent 5mm);
+  pointer-events: none;
+}
+
+/* ??????????????????? */
+.simple-editor--show-gridlines .simple-editor__paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 28%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 28%) 1px, transparent 1px);
+  background-size: 5mm 5mm;
+}
+
+/* EditorContent 外包一层：纸面背景与 ProseMirror 同宽对齐 */
+.simple-editor__content > div,
+.simple-editor__paper-stack {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--simple-editor-a4-w);
+  min-width: var(--simple-editor-a4-w);
+  max-width: var(--simple-editor-a4-w);
+  min-height: 0;
+  margin: 0 auto 24px;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* A4 ??????????????/??/??? PrintConfig ?? */
+.simple-editor__content .ProseMirror {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: var(--simple-editor-a4-w);
+  min-width: var(--simple-editor-a4-w);
+  max-width: var(--simple-editor-a4-w);
+  min-height: var(--simple-editor-a4-min-h);
+  margin: 0 auto 24px;
+  padding: var(--simple-editor-margin-top) var(--simple-editor-margin-right)
+    var(--simple-editor-margin-bottom) var(--simple-editor-margin-left);
+  border: none !important;
+  border-radius: 0;
+  /* ?????????????? .simple-editor__paper ?? */
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-family: var(--simple-editor-font-family);
+  font-size: var(--simple-editor-body-size);
+  /* 与段落同行距，避免继承 normal 把 1.5 倍看起来像单倍 */
+  line-height: var(--simple-editor-line-height);
+  color: #111827;
+  caret-color: #111827;
+}
+
+.simple-editor__content .ProseMirror:focus,
+.simple-editor__content .ProseMirror:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ????????????????? p.is-empty?????????????????? */
+.simple-editor__content
+  .ProseMirror
+  p.is-editor-empty:first-child[style*='text-align: center']::before {
+  float: none;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.simple-editor__content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--el-text-color-placeholder, #a8abb2);
+  pointer-events: none;
+}
+
+.simple-editor__content .ProseMirror h1 {
+  font-size: var(--simple-editor-title-size);
+  font-weight: 700;
+  margin: 0.35em 0 0.25em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror h2 {
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 0.3em 0 0.2em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 0.3em 0 0.2em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror p {
+  margin: 0.2em 0;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  text-align: left;
+  font-family: inherit;
+}
+
+.simple-editor__content .ProseMirror ul,
+.simple-editor__content .ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0.35em 0;
+}
+
+.simple-editor__content .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.simple-editor__content .ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.simple-editor__content .ProseMirror ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.simple-editor__content .ProseMirror blockquote {
+  margin: 0.5em 0;
+  padding-left: 0.85em;
+  border-left: 3px solid var(--simple-editor-border);
+  color: var(--el-text-color-secondary, #909399);
+}
+
+.simple-editor__content .ProseMirror pre {
+  background: var(--el-fill-color-light, #f5f7fa);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.simple-editor__content .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--simple-editor-border);
+  margin: 1em 0;
+}
+
+.simple-editor__content .ProseMirror a {
+  color: var(--el-color-primary, #409eff);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.simple-editor__content .ProseMirror img,
+.simple-editor__content .ProseMirror .emr-editor-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* ?????????????? float ??? */
+.simple-editor__content .ProseMirror .emr-img-resize {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: middle;
+  float: none;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize.emr-img--logo {
+  float: none !important;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize__handle {
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  border-radius: 1px;
+  background: var(--el-color-primary, #409eff);
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 20%);
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-resize-handle='top-left'],
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-dir='top-left'] {
+  top: -4px;
+  left: -4px;
+  cursor: nwse-resize;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-resize-handle='top-right'],
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-dir='top-right'] {
+  top: -4px;
+  right: -4px;
+  cursor: nesw-resize;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-resize-handle='bottom-left'],
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-dir='bottom-left'] {
+  bottom: -4px;
+  left: -4px;
+  cursor: nesw-resize;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-resize-handle='bottom-right'],
+.simple-editor__content .ProseMirror .emr-img-resize__handle[data-dir='bottom-right'] {
+  right: -4px;
+  bottom: -4px;
+  cursor: nwse-resize;
+}
+
+.simple-editor__content .ProseMirror .emr-img-resize--active {
+  outline: 1px solid var(--el-color-primary, #409eff);
+}
+
+/*
+ * ????????????? flex ??????? PDF ? Chunk ??????
+ * ???? text-align?img/NodeView ?????????????????????
+ */
+.simple-editor__content .ProseMirror > p[data-name='hospitalTitle'] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35em;
+  /* ???? Word ??? 22pt */
+  font-size: 22pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.2em 0 0.1em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='hospitalTitle'] img,
+.simple-editor__content .ProseMirror img[title='hospitalLogo'] {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 2.2em;
+  height: 2.2em;
+  margin: 0;
+  border-radius: 0;
+  float: none !important;
+  position: static !important;
+  max-width: none;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='hospitalTitle'] .emr-de,
+.simple-editor__content .ProseMirror > p[data-name='hospitalTitle'] .emr-de--text {
+  display: inline-flex !important;
+  flex: 0 1 auto;
+  align-items: center;
+  max-width: none;
+  vertical-align: middle;
+}
+
+.simple-editor__content .ProseMirror mark {
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* ?? EMR ???? ?? */
+
+/* ???????? NodeView ?????????? + ?? */
+.simple-editor__content .emr-free-text--fallback {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  margin: 0 1px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.simple-editor__content .emr-free-text--fallback .emr-bracket-fallback__bracket {
+  color: var(--el-color-primary, #409eff);
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.simple-editor__content .emr-free-text--fallback .emr-bracket-fallback__body {
+  display: inline-block;
+  min-width: 2ch;
+  max-width: 100%;
+  color: #64748b;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: baseline;
+}
+
+.simple-editor__content .emr-free-text--fallback .emr-bracket-fallback__body:empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+}
+
+/*
+ * 日期/数字控件：可见字在 span 上，原生 input 只负责点选。
+ * 不走 SFC scoped：院点包会丢 scoped，Chrome type=date 会按 2026/09/01 叠在 span 的 2026-09-01 上。
+ */
+.simple-editor__content .emr-de-date__input,
+.simple-editor__content .emr-de-number__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+}
+
+/* 数字岛透明层必须铺满占位词；禁止再写死 width（B23） */
+.simple-editor__content .emr-de-number__wrap {
+  max-width: none;
+}
+
+.simple-editor__content .emr-de-number__input {
+  width: auto;
+  height: auto;
+}
+
+.simple-editor__content .emr-de-date__input:disabled,
+.simple-editor__content .emr-de-number__input:disabled {
+  opacity: 0;
+}
+
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-fields-wrapper,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-text,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-year-field,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-month-field,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-day-field,
+.simple-editor__content .emr-de-date__input::-webkit-calendar-picker-indicator {
+  color: transparent;
+  opacity: 0;
+}
+
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-fields-wrapper,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-text,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-year-field,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-month-field,
+.simple-editor__content .emr-de-date__input::-webkit-datetime-edit-day-field,
+.simple-editor__content .emr-de-date__input::-webkit-calendar-picker-indicator {
+  color: transparent;
+  opacity: 0;
+}
+
+/* ????????? NodeView ??? */
+.simple-editor__content .emr-de--fallback {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 4px;
+  font: inherit;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+/* ???????? HTML??????/????????????? */
+.simple-editor__content .emr-de--fallback:has(.emr-bracket-fallback__body) {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.simple-editor__content .emr-de--fallback .emr-bracket-fallback__bracket {
+  color: var(--el-color-primary, #409eff);
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.simple-editor__content .emr-de--fallback .emr-bracket-fallback__body {
+  display: inline-block;
+  min-width: 2ch;
+  max-width: 100%;
+  color: #64748b;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: baseline;
+}
+
+.simple-editor__content .emr-de--fallback .emr-bracket-fallback__body:empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+}
+
+/* ??/?? HTML ?? NodeView ??????????? EmrMetadataChipView ??? */
+.simple-editor__content .emr-metadata-chip--fallback {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  margin: 0 1px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.simple-editor__content .emr-metadata-chip--fallback .emr-bracket-fallback__bracket {
+  color: var(--el-color-primary, #409eff);
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.simple-editor__content .emr-metadata-chip--fallback .emr-bracket-fallback__body {
+  display: inline-block;
+  min-width: 2ch;
+  max-width: 100%;
+  color: #64748b;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: baseline;
+}
+
+.simple-editor__content .emr-metadata-chip--fallback .emr-bracket-fallback__body:empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+}
+
+/* ?????????????????????????????? */
+.simple-editor__content .ProseMirror .emr-fixed-text {
+  display: inline;
+  padding: 0 1px;
+  margin: 0;
+  border-radius: 0;
+  font: inherit;
+  vertical-align: baseline;
+  cursor: default;
+}
+
+.simple-editor--surface-template
+  .simple-editor__content
+  .ProseMirror
+  .emr-fixed-text.emr-fixed-text--template-bg {
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  box-shadow: inset 0 -1px 0 0 rgba(156, 163, 175, 0.45);
+}
+
+.simple-editor--surface-template
+  .simple-editor__content
+  .ProseMirror
+  .emr-fixed-text.emr-fixed-text--template-bg:hover {
+  box-shadow: inset 0 -1.5px 0 0 #6b7280;
+}
+
+/* Page break: margin-top 撑第一页留白；本体不参与点击 */
+.simple-editor__content .emr-page-break {
+  position: relative;
+  margin: 0;
+  height: 0;
+  border: none;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+.simple-editor__content .emr-page-soft-break {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  vertical-align: top;
+}
+
+/* 表格行间换页垫片：必须盖过 .emr-page-soft-break 的 display:block，否则 TR 退出表网格只剩约一列宽（B06） */
+.simple-editor__content .ProseMirror table tr.emr-table-row-soft-break {
+  display: table-row;
+  width: 100%;
+}
+
+.simple-editor__content .ProseMirror table tr.emr-table-row-soft-break,
+.simple-editor__content .ProseMirror table tr.emr-table-row-soft-break > td {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.simple-editor__content .ProseMirror table tr.emr-table-row-soft-break > td {
+  width: 100%;
+}
+
+.simple-editor__content [data-emr-island-soft-break] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.simple-editor__content .emr-page-break::before {
+  content: none;
+  display: none;
+}
+
+/*
+ * ??? Ctrl+P ??????????? PDF/OpenPDF??
+ * ????? `body * { visibility:hidden }`?SimpleEditor ??????????
+ * ???????????????? window.print ??????
+ * ?????? body.is-simple-editor-printing ?????????????
+ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body.is-simple-editor-printing * {
+    visibility: hidden;
+  }
+
+  body.is-simple-editor-printing .simple-editor,
+  body.is-simple-editor-printing .simple-editor * {
+    visibility: visible;
+  }
+
+  html:has(body.is-simple-editor-printing),
+  body.is-simple-editor-printing,
+  body.is-simple-editor-printing #app {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    position: static !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.is-simple-editor-printing .simple-editor {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .simple-editor__body {
+    display: block !important;
+  }
+
+  .simple-editor__toolbar,
+  .simple-editor__sidebar,
+  .simple-editor__file,
+  .simple-editor__save-status {
+    display: none !important;
+  }
+
+  .simple-editor__main {
+    display: block !important;
+  }
+
+  .simple-editor__content {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .simple-editor__content > div {
+    background: transparent !important;
+  }
+
+  .simple-editor__content .ProseMirror {
+    width: var(--simple-editor-a4-w) !important;
+    min-width: var(--simple-editor-a4-w) !important;
+    max-width: var(--simple-editor-a4-w) !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: var(--simple-editor-margin-top) var(--simple-editor-margin-right)
+      var(--simple-editor-margin-bottom) var(--simple-editor-margin-left) !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .simple-editor__content .ProseMirror p.is-empty::before,
+  .simple-editor__content .ProseMirror p.is-editor-empty:first-child::before {
+    display: none !important;
+  }
+
+  .simple-editor__content .ProseMirror .column-resize-handle,
+  .simple-editor__content .ProseMirror .selectedCell::after {
+    display: none !important;
+  }
+
+  .simple-editor--surface-template
+    .simple-editor__content
+    .ProseMirror
+    .emr-fixed-text.emr-fixed-text--template-bg {
+    background: transparent !important;
+    color: inherit !important;
+    font-weight: inherit !important;
+  }
+
+  .simple-editor--surface-document .simple-editor__content .emr-de--bound.emr-de--text,
+  .simple-editor--surface-document .simple-editor__content .emr-de--bound.emr-de--multiline,
+  .simple-editor--surface-document .simple-editor__content .emr-metadata-chip {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .simple-editor__content .ProseMirror > p[data-name='printFooter'] {
+    border-top-color: #9ca3af !important;
+    color: #374151 !important;
+  }
+
+  .simple-editor__content .emr-page-break {
+    break-after: page;
+    page-break-after: always;
+    height: 0;
+    margin: 0;
+    border: none;
+  }
+
+  .simple-editor__content .emr-page-break::before {
+    display: none;
+  }
+}
+
+/* ????/??????? style ???????????????? */
+.simple-editor__content .emr-horizontal-dashed {
+  border: none;
+  margin: 1em 0;
+}
+
+.simple-editor__content .emr-toc {
+  margin: 1em 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.simple-editor__content .emr-toc__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.simple-editor__content .emr-toc__hint {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* ?? ?? ?? */
+
+.simple-editor__content .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0.75em 0;
+  overflow: hidden;
+}
+
+.simple-editor__content .ProseMirror th,
+.simple-editor__content .ProseMirror td {
+  border: 1px solid #374151;
+  padding: 6px 8px;
+  vertical-align: top;
+  position: relative;
+  min-width: 60px;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 普通表内数据元允许折行（.emr-de 默认 nowrap 会撑破格子）。nowrap 格除外。 */
+.simple-editor__content .ProseMirror table td:not([data-nowrap='true']) .emr-de,
+.simple-editor__content .ProseMirror table th:not([data-nowrap='true']) .emr-de,
+.simple-editor__content .ProseMirror table td:not([data-nowrap='true']) .emr-de__readonly-val,
+.simple-editor__content .ProseMirror table th:not([data-nowrap='true']) .emr-de__readonly-val {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 09 §5.2：列宽、边框、对齐、折行只认 data-* / 内联 style，不按表名。 */
+.simple-editor__content .ProseMirror .tableWrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.simple-editor__content .ProseMirror table[data-emr-col-widths] {
+  table-layout: fixed;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.simple-editor__content .ProseMirror table[data-emr-border='false'] td,
+.simple-editor__content .ProseMirror table[data-emr-border='false'] th {
+  border: none !important;
+}
+
+.simple-editor__content .ProseMirror td[data-wrap='true'],
+.simple-editor__content .ProseMirror th[data-wrap='true'] {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.simple-editor__content .ProseMirror td[data-nowrap='true'],
+.simple-editor__content .ProseMirror th[data-nowrap='true'] {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* 表内 .emr-de 默认会折行，nowrap 必须打到芯片和填写岛上 */
+.simple-editor__content .ProseMirror td[data-nowrap='true'] .emr-de,
+.simple-editor__content .ProseMirror td[data-nowrap='true'] .emr-metadata-chip,
+.simple-editor__content .ProseMirror td[data-nowrap='true'] .emr-fillable-field__shell,
+.simple-editor__content .ProseMirror td[data-nowrap='true'] .emr-fillable-field__input,
+.simple-editor__content .ProseMirror td[data-nowrap='true'] .emr-fillable-field__readonly-text,
+.simple-editor__content .ProseMirror td[data-nowrap='true'] > p,
+.simple-editor__content .ProseMirror th[data-nowrap='true'] .emr-de,
+.simple-editor__content .ProseMirror th[data-nowrap='true'] > p {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+/* bareValue：标签已在邻格或格内正文，芯片不再画括号和空槽占位 */
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-metadata-chip::before,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-metadata-chip::after,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-bracket-field::before,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-bracket-field::after,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-bracket-field--node::before,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-bracket-field--node::after,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-fillable--empty::before,
+.simple-editor__content
+  .ProseMirror
+  td[data-bare-value='true']
+  .emr-fillable-field__input:empty::before,
+.simple-editor__content
+  .ProseMirror
+  td[data-bare-value='true']
+  .emr-fillable-field__readonly-text::before,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-metadata-chip::before,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-metadata-chip::after,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-bracket-field::before,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-bracket-field::after {
+  content: none !important;
+  display: none !important;
+}
+
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-bracket-field__bracket,
+.simple-editor__content .ProseMirror td[data-bare-value='true'] .emr-fillable-bracket,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-bracket-field__bracket,
+.simple-editor__content .ProseMirror th[data-bare-value='true'] .emr-fillable-bracket {
+  display: none !important;
+}
+
+.simple-editor__content .ProseMirror table[data-emr-col-widths] td,
+.simple-editor__content .ProseMirror table[data-emr-col-widths] th {
+  width: auto;
+  min-width: 0;
+}
+
+.simple-editor__content .ProseMirror th {
+  background: #f3f4f6;
+  font-weight: 600;
+  text-align: left;
+}
+
+.simple-editor__content .ProseMirror td > p,
+.simple-editor__content .ProseMirror th > p {
+  margin: 0;
+}
+
+/* ?????? PDF titleSizePt(16) ??????????????????? */
+.simple-editor__content .ProseMirror > p[data-name='formTitle'] {
+  font-size: 16pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.1em 0 0.35em;
+  line-height: var(--simple-editor-line-height);
+}
+
+/* 门诊病历段落：正文段收紧、体征防折、诊断缩进 */
+.simple-editor__content .ProseMirror > p[data-name='chiefComplaint'],
+.simple-editor__content .ProseMirror > p[data-name='presentIllness'],
+.simple-editor__content .ProseMirror > p[data-name='pastHistory'],
+.simple-editor__content .ProseMirror > p[data-name='allergyHistory'],
+.simple-editor__content .ProseMirror > p[data-name='familyHistory'],
+.simple-editor__content .ProseMirror > p[data-name='personalHistory'],
+.simple-editor__content .ProseMirror > p[data-name='auxiliaryExam'],
+.simple-editor__content .ProseMirror > p[data-name='disposal'],
+.simple-editor__content .ProseMirror > p[data-name='physicalExam'] {
+  margin: 0.1em 0;
+  line-height: 1.35;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='peSection'],
+.simple-editor__content .ProseMirror > p[data-name='impressionDiagnosis'] {
+  margin: 0.28em 0 0.08em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='vitals'],
+.simple-editor__content .ProseMirror > p[data-name='vitals2'] {
+  margin: 0.04em 0 0.04em 1.5em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='physicalExam'] {
+  margin-left: 1.5em;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='tcmDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='westernDiagnosis'] {
+  margin: 0.06em 0 0.06em 1.5em;
+  line-height: 1.35;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='doctorSign'] {
+  margin: 0.45em 0 0.15em;
+  line-height: 1.35;
+}
+
+.simple-editor__content .ProseMirror > hr {
+  margin: 0.35em 0 0.4em;
+  border: none;
+  border-top: 1px solid #9ca3af;
+}
+
+.simple-editor__content .ProseMirror td[data-name='sectionLabel'] {
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 600;
+}
+
+.simple-editor__content .ProseMirror td[data-name='sectionValue'] {
+  text-align: left;
+  vertical-align: top;
+}
+
+.simple-editor__content .ProseMirror td[data-name='noticeSignRight'],
+.simple-editor__content .ProseMirror td[data-name='pageHeaderRight'],
+.simple-editor__content .ProseMirror td[data-name='signRight'] {
+  text-align: right;
+}
+
+.simple-editor__content .ProseMirror td[data-name='noticeSignLeft'],
+.simple-editor__content .ProseMirror td[data-name='pageHeaderLeft'],
+.simple-editor__content .ProseMirror td[data-name='signLeft'],
+.simple-editor__content .ProseMirror td[data-name='signSpacer'] {
+  text-align: left;
+}
+
+.simple-editor__content .ProseMirror td[data-name='formValue'] {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.simple-editor__content .ProseMirror td[data-name='formValue'] > p {
+  text-align: inherit;
+  margin: 0;
+}
+
+.simple-editor__content .ProseMirror td[data-name='verticalLabel'] {
+  width: 5.2em;
+  min-width: 5.2em;
+  text-align: center;
+  vertical-align: middle;
+  padding: 4px 2px;
+  font-weight: 600;
+  letter-spacing: 0;
+  height: 42mm;
+}
+
+.simple-editor__content .ProseMirror td[data-name='verticalLabel'] > p {
+  line-height: 1.15;
+  margin: 0;
+  min-height: 0;
+}
+
+.simple-editor__content .ProseMirror td[data-name='formLabel'] {
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 600;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* 没写 wrap 的旧标签列仍按约 6 字不折行。写了 data-wrap 的跟列宽折行，长标题留在格内。 */
+.simple-editor__content .ProseMirror td[data-name='formLabel']:not([data-wrap='true']) {
+  white-space: nowrap;
+  width: 6.5em;
+  min-width: 6.5em;
+}
+
+/* ??????????????????? */
+.simple-editor--surface-document
+  .simple-editor__content
+  .ProseMirror
+  > p[data-name='hospitalTitle'] {
+  color: #111827;
+}
+
+.simple-editor--surface-document
+  .simple-editor__content
+  .ProseMirror
+  > p[data-name='hospitalTitle']
+  .emr-de__readonly-val {
+  font-weight: 700;
+  font-size: inherit;
+  color: inherit;
+}
+
+.simple-editor__content .ProseMirror td[data-name='midBody'] {
+  min-height: 12mm;
+  height: auto;
+  vertical-align: top;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.simple-editor__content .ProseMirror td[data-name='tallBody'] {
+  min-height: 42mm;
+  height: auto;
+  vertical-align: top;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.simple-editor__content .ProseMirror td[data-name='midBody'] > p,
+.simple-editor__content .ProseMirror td[data-name='tallBody'] > p {
+  min-height: 0;
+  line-height: var(--simple-editor-line-height);
+  max-width: 100%;
+}
+
+.simple-editor__content .ProseMirror td[data-name='midBody'] .emr-de--multiline,
+.simple-editor__content .ProseMirror td[data-name='tallBody'] .emr-de--multiline {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.simple-editor__content .ProseMirror td[data-name='signBlock'] {
+  vertical-align: middle;
+  padding: 6px 10px;
+  min-height: 16mm;
+}
+
+/* ?????????????/??????? PrintConfig 1.5 */
+.simple-editor__content .ProseMirror > p[data-name='formTitle'] {
+  font-size: 14pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.15em 0 0.35em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='noticeIntro'] {
+  text-align: justify;
+  text-indent: 2em;
+  margin: 0.35em 0 0.3em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='noticeItem'] {
+  text-align: justify;
+  text-indent: 0;
+  margin: 0.15em 0;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='noticeConfirm'] {
+  text-align: justify;
+  text-indent: 2em;
+  margin: 0.35em 0 0.5em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror hr {
+  margin: 0.55em 0;
+}
+
+/* ????/??????????????????????? PrintConfig 1.5? */
+.simple-editor__content .ProseMirror > p[data-name='riskPatientInfo'] {
+  margin: 0.35em 0;
+  line-height: var(--simple-editor-line-height);
+  text-align: left;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='riskSectionTitle'] {
+  margin: 0.45em 0 0.3em;
+  font-weight: 700;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='riskGuardianSign'] {
+  margin: 0.55em 0 0.35em;
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='consultUrgencyLine'] {
+  margin: 0.15em 0 0.35em;
+  line-height: var(--simple-editor-line-height);
+  text-align: right;
+}
+
+/* 旧版段落三列兼容 */
+.simple-editor__content .ProseMirror > p[data-name='phName'],
+.simple-editor__content .ProseMirror > p[data-name='phGender'],
+.simple-editor__content .ProseMirror > p[data-name='phAge'],
+.simple-editor__content .ProseMirror > p[data-name='phInsurance'],
+.simple-editor__content .ProseMirror > p[data-name='phPhone'],
+.simple-editor__content .ProseMirror > p[data-name='phRecordNo'],
+.simple-editor__content .ProseMirror > p[data-name='phVisitTime'],
+.simple-editor__content .ProseMirror > p[data-name='phDept'],
+.simple-editor__content .ProseMirror > p[data-name='phDoctor'] {
+  display: inline-block;
+  width: 33.33%;
+  margin: 0.08em 0;
+  padding: 0 8px 0 0;
+  box-sizing: border-box;
+  vertical-align: top;
+  font-size: 10.5pt;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 入院基础信息：段落两列（不用表格），左右各 50% */
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] {
+  display: inline-block;
+  width: 50%;
+  margin: 0;
+  padding: 0 12px 0 0;
+  box-sizing: border-box;
+  vertical-align: top;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: left;
+}
+
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-metadata-chip,
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-free-text {
+  display: inline !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-metadata-chip::before,
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-metadata-chip::after,
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-bracket-field::before,
+.simple-editor__content .ProseMirror > p[data-name^='admPh'] .emr-bracket-field::after {
+  content: none !important;
+  display: none !important;
+}
+
+.simple-editor__content .ProseMirror p[data-name='vitals'],
+.simple-editor__content .ProseMirror p[data-name='vitals2'] {
+  white-space: nowrap;
+  margin: 0.15em 0 0.35em;
+}
+
+/* 生命体征行内自由文本勿 max-width:100%，否则会把后面单位挤到下一行 */
+.simple-editor__content .ProseMirror p[data-name='vitals'] .emr-free-text,
+.simple-editor__content .ProseMirror p[data-name='vitals2'] .emr-free-text {
+  display: inline;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.simple-editor__content .ProseMirror p[data-name='vitals'] .emr-free-text__text,
+.simple-editor__content .ProseMirror p[data-name='vitals2'] .emr-free-text__text {
+  display: inline;
+  min-width: 2ch;
+  max-width: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.simple-editor__content .ProseMirror p[data-name='peSection'] {
+  margin: 0.45em 0 0.15em;
+  font-weight: 700;
+}
+
+.simple-editor__content .ProseMirror p[data-name='doctorSign'],
+.simple-editor__content .ProseMirror p[data-name='signDate'] {
+  margin: 0.2em 0;
+}
+
+/* 入院记录：患者信息/核实/签名用正文段（不用表格），与 OpenPDF 命名段同行距、无框线 */
+.simple-editor__content .ProseMirror > p[data-name='patientHeader'],
+.simple-editor__content .ProseMirror > p[data-name='verifyBlock'] {
+  margin: 0.08em 0;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  text-align: left;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='signBlock'] {
+  margin: 0.12em 0;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  text-align: right;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='historyTitle'],
+.simple-editor__content .ProseMirror > p[data-name='peTitle'] {
+  margin: 0.55em 0 0.3em;
+  font-weight: 700;
+  text-align: center;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='diagnosisTitle'] {
+  margin: 0.55em 0 0.3em;
+  font-weight: 700;
+  text-align: left;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='pageHeaderHint'] {
+  margin: 0.2em 0 0.45em;
+  font-weight: 700;
+  text-align: center;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+}
+
+.simple-editor__content .ProseMirror > p[data-name='marriageChildHistory'],
+.simple-editor__content .ProseMirror > p[data-name='menstrualHistory'],
+.simple-editor__content .ProseMirror > p[data-name='tcmFourExams'],
+.simple-editor__content .ProseMirror > p[data-name='vitals'],
+.simple-editor__content .ProseMirror > p[data-name='vitals2'],
+.simple-editor__content .ProseMirror > p[data-name='generalCondition'],
+.simple-editor__content .ProseMirror > p[data-name='skinMucosa'],
+.simple-editor__content .ProseMirror > p[data-name='lymphNodes'],
+.simple-editor__content .ProseMirror > p[data-name='headSensory'],
+.simple-editor__content .ProseMirror > p[data-name='neckExam'],
+.simple-editor__content .ProseMirror > p[data-name='chestExam'],
+.simple-editor__content .ProseMirror > p[data-name='heartExam'],
+.simple-editor__content .ProseMirror > p[data-name='heartBorderTitle'],
+.simple-editor__content .ProseMirror > p[data-name='midclavicularNote'],
+.simple-editor__content .ProseMirror > p[data-name='peripheralVessel'],
+.simple-editor__content .ProseMirror > p[data-name='abdomenExam'],
+.simple-editor__content .ProseMirror > p[data-name='genitaliaAnus'],
+.simple-editor__content .ProseMirror > p[data-name='spineExam'],
+.simple-editor__content .ProseMirror > p[data-name='limbsJoints'],
+.simple-editor__content .ProseMirror > p[data-name='nervousSystem'],
+.simple-editor__content .ProseMirror > p[data-name='tcmPreliminaryDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='westernPreliminaryDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='admissionDiagnosisStructured'] {
+  margin: 0.35em 0;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  min-height: calc(var(--simple-editor-body-size) * var(--simple-editor-line-height));
+}
+
+/* 中/西医初步诊断悬挂缩进：2×全角空格 + 7 字标签（含冒号）= 9em，再加 1em 给编辑器蓝括号；续行与首行诊断值左缘对齐。PDF 无括号，按实测前缀悬挂（applyDiagnosisHangingIndent）。 */
+.simple-editor__content .ProseMirror > p[data-name='tcmPreliminaryDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='westernPreliminaryDiagnosis'] {
+  padding-left: 10em;
+  text-indent: -10em;
+}
+
+.simple-editor__content .ProseMirror > p[data-name='chiefComplaint'],
+.simple-editor__content .ProseMirror > p[data-name='presentIllness'],
+.simple-editor__content .ProseMirror > p[data-name='pastHistory'],
+.simple-editor__content .ProseMirror > p[data-name='allergyHistory'],
+.simple-editor__content .ProseMirror > p[data-name='familyHistory'],
+.simple-editor__content .ProseMirror > p[data-name='personalHistory'],
+.simple-editor__content .ProseMirror > p[data-name='physicalExam'],
+.simple-editor__content .ProseMirror > p[data-name='auxiliaryExam'],
+.simple-editor__content .ProseMirror > p[data-name='impressionDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='westernDiagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='diagnosis'],
+.simple-editor__content .ProseMirror > p[data-name='disposal'] {
+  margin: 0.35em 0;
+  font-size: var(--simple-editor-body-size);
+  line-height: var(--simple-editor-line-height);
+  min-height: calc(var(--simple-editor-body-size) * var(--simple-editor-line-height));
+}
+
+.simple-editor__content .ProseMirror > p[data-name='printFooter'] {
+  margin: 1.1em 0 0.2em;
+  padding-top: 0.55em;
+  border-top: 1px dashed #9ca3af;
+  text-align: center;
+  font-size: 10.5pt;
+  line-height: var(--simple-editor-line-height);
+  color: #4b5563;
+  letter-spacing: 0.02em;
+}
+
+/* ??? / ????????????????????/PDF ?? OpenPDF??????? */
+.simple-editor--surface-document
+  .simple-editor__content
+  .emr-de--bound.emr-de--text:not(.emr-de--readonly),
+.simple-editor--surface-template
+  .simple-editor__content
+  .emr-de--bound.emr-de--text:not(.emr-de--readonly) {
+  padding: 0 1px;
+  border-radius: 2px;
+  box-shadow: inset 0 -1.5px 0 0 #93c5fd;
+  background: linear-gradient(180deg, transparent 70%, rgba(219, 234, 254, 0.55) 70%);
+}
+
+.simple-editor--surface-document
+  .simple-editor__content
+  .emr-de--bound.emr-de--readonly.emr-de--text,
+.simple-editor--surface-template
+  .simple-editor__content
+  .emr-de--bound.emr-de--readonly.emr-de--text {
+  padding: 0 1px;
+  border-radius: 2px;
+  box-shadow: inset 0 -1px 0 0 #c7d2fe;
+  background: linear-gradient(180deg, transparent 72%, rgba(224, 231, 255, 0.45) 72%);
+}
+
+.simple-editor--surface-document
+  .simple-editor__content
+  .emr-de--bound.emr-de--multiline:not(.emr-de--readonly),
+.simple-editor--surface-template
+  .simple-editor__content
+  .emr-de--bound.emr-de--multiline:not(.emr-de--readonly) {
+  display: block;
+  width: 100%;
+  margin: 0.15em 0 0;
+  padding: 4px 6px;
+  border: 1px dashed #93c5fd;
+  border-radius: 4px;
+  background: rgba(239, 246, 255, 0.55);
+  box-sizing: border-box;
+}
+
+.simple-editor--surface-document
+  .simple-editor__content
+  .emr-metadata-chip:not(.emr-metadata-chip--readonly),
+.simple-editor--surface-template
+  .simple-editor__content
+  .emr-metadata-chip:not(.emr-metadata-chip--readonly) {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: #eff6ff;
+  box-shadow: none;
+}
+
+/* NodeView 外壳同步 emr-metadata-chip 可改/只读样式 */
+.simple-editor--surface-document
+  .simple-editor__content
+  .emr-fillable.emr-metadata-chip:not(.emr-metadata-chip--readonly),
+.simple-editor--surface-template
+  .simple-editor__content
+  .emr-fillable.emr-metadata-chip:not(.emr-metadata-chip--readonly) {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: #eff6ff;
+}
+
+.simple-editor--surface-document .simple-editor__content .emr-metadata-chip--readonly,
+.simple-editor--surface-template .simple-editor__content .emr-metadata-chip--readonly {
+  padding: 0 1px;
+  background: transparent;
+  cursor: default;
+}
+
+/* ??????? */
+.simple-editor__content .ProseMirror .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 130, 246, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ?????? */
+.simple-editor__content .ProseMirror .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: -2px;
+  width: 4px;
+  background: #3b82f6;
+  pointer-events: none;
+}
+
+.simple-editor__content .ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+/* Word 式页边距下拉（挂到 body，勿嵌进 .simple-editor） */
+.simple-editor__margin-popper {
+  min-width: 280px;
+  padding: 4px 0;
+}
+
+.simple-editor__margin-popper .el-dropdown-menu__item {
+  height: auto;
+  line-height: 1.35;
+  padding: 0;
+}
+
+.simple-editor__margin-popper .el-dropdown-menu__item.is-checked,
+.simple-editor__margin-popper .el-dropdown-menu__item.is-checked:hover {
+  background: #cce8ff;
+  color: #185abd;
+}
+
+.simple-editor__margin-preset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 16px 8px 12px;
+}
+
+.simple-editor__margin-thumb {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 28px;
+  height: 38px;
+  border: 1px solid #8a8886;
+  background: #c8c6c4;
+}
+
+.simple-editor__margin-thumb-body {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #a19f9d;
+}
+
+.simple-editor__margin-preset-text {
+  min-width: 0;
+}
+
+.simple-editor__margin-preset-name {
+  color: #323130;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.simple-editor__margin-preset-line {
+  color: #605e5c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.simple-editor__margin-custom-item {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.simple-editor__margin-custom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.simple-editor__margin-custom-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #323130;
+  font-size: 13px;
+}
+
+.simple-editor__margin-custom-field .el-input-number {
+  width: 120px;
+}

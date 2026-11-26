@@ -1,0 +1,30 @@
+# Open-source repo .gitignore (written into export tree)
+
+node_modules/
+dist/
+.turbo/
+*.log
+
+.idea/
+*.iml
+.vscode/
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.env
+.env.local
+.env.*.local
+
+apps/web-ele/dist/
+apps/web-ele/dist.zip
+
+# Hospital customization (kept in private repo only)
+projects/
+
+# Private export tooling / msfx stubs (kept in private repo only)
+tools/
+
+# Private agent / editor tooling
+.cursor/

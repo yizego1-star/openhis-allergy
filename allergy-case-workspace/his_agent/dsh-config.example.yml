@@ -1,0 +1,16 @@
+- insert:
+    - id: openhis-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: openhis
+        transport: stdio
+        command: python3
+        args:
+          - -m
+          - his_agent
+        cwd: /path/to/OpenHIS-allergy/his-agent-workspace
+        env:
+          PYTHONPATH: /path/to/OpenHIS-allergy/allergy-case-workspace
+          PYTHONNOUSERSITE: '1'
+        toolCallTimeoutMs: 150000
+        maxInstructionBytes: 65536

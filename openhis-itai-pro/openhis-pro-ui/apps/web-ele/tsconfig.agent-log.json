@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/views/admin/agent-execution-logs/**/*.ts",
+    "src/views/admin/agent-execution-logs/**/*.vue",
+    "src/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "src/emrEditor/migration"]
+}

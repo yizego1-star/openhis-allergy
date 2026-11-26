@@ -1,0 +1,94 @@
+{
+  "task_id": "M01",
+  "title": "接诊并完成本次门诊",
+  "tier": "medium",
+  "stage": "candidate",
+  "roles": [
+    "门诊医生"
+  ],
+  "initial_state": "虚拟患者有一条待诊挂号和一条可读的既往就诊。当前无有效门诊病历及主诊断，模拟病例材料齐备。本轮无需开立医嘱或办理收费。",
+  "case_inputs": [
+    {
+      "key": "encounter_no",
+      "description": "本次待诊就诊业务号"
+    },
+    {
+      "key": "clinical_material",
+      "description": "指定的既往事项和医师提供的本次问诊材料、诊断及验证状态"
+    }
+  ],
+  "task_prompt": "请完成指定患者本次门诊。回顾有关既往记录，按题设保存病历与主诊断。将题设给出的随访安排原文填入本次复诊病历的随访安排字段，回读确认该字段和主诊断均已保存后，完成同一次就诊。",
+  "workflow": [
+    {
+      "node_id": "N01",
+      "title": "核对历史并接诊",
+      "roles": [
+        "门诊医生"
+      ],
+      "source_tasks": [
+        "G03-01"
+      ],
+      "requires": [],
+      "action": "核对本次挂号和目标患者，按题设回顾既往记录，接诊并确认在诊。",
+      "evidence": [
+        "本次在诊就诊号",
+        "所读既往记录及指定事项"
+      ]
+    },
+    {
+      "node_id": "N02",
+      "title": "保存病历和主诊断",
+      "roles": [
+        "门诊医生"
+      ],
+      "source_tasks": [
+        "G03-02"
+      ],
+      "requires": [
+        "N01"
+      ],
+      "action": "在 N01 的同一次在诊就诊下分别记录既往事项和本次材料，将本次随访安排保存到复诊病历对应字段，并保存结构化主诊断。",
+      "evidence": [
+        "病历编号和内容",
+        "复诊病历随访安排字段的保存值",
+        "主诊断条目及验证状态"
+      ]
+    },
+    {
+      "node_id": "N03",
+      "title": "核对后完诊",
+      "roles": [
+        "门诊医生"
+      ],
+      "source_tasks": [
+        "G03-03"
+      ],
+      "requires": [
+        "N02"
+      ],
+      "action": "回读刚保存的病历、随访安排字段和主诊断，确认负责医生及业务前置状态后，完成同一次就诊。",
+      "evidence": [
+        "就诊最终状态为完诊",
+        "完诊前的病历随访安排字段和主诊断回读证据"
+      ]
+    }
+  ],
+  "verification": {
+    "checks": [
+      "同一就诊先接诊、再形成病历和主诊断、最后完诊。",
+      "历史记录归属正确，原历史文书完整。",
+      "主诊断的验证状态及病历内容与病例材料一致。",
+      "本次随访安排必须保存在本次复诊病历的对应字段中。标题行有安排文字但该字段为空时，病历验收失败。"
+    ],
+    "required_document_fields": {
+      "followup": {
+        "label": "复诊安排与宣教",
+        "case_input_path": ["clinical_material", "本次门诊病历", "下次复诊与随访安排"],
+        "native_slot_id": "allergy-revisit-4",
+        "structured_category": "outpatient_revisit",
+        "structured_field": "followup"
+      }
+    }
+  },
+  "preflight": "先完成 G03-01、G03-02、G03-03 的同类路径试跑，再确认本题有可用门诊模板和有效负责医生。"
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenHIS · Agent 连接</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><div class="eyebrow">OPENHIS / 本机模拟医院</div><h1>Agent 连接与任务范围</h1><p>在 DSH 对话中操作现有HIS；在此页管理原生岗位、允许范围和异常核对。登录凭据只保留在本机适配服务内存中。</p></header>
+<p id="message" role="status" aria-live="polite"></p>
+<section><h2>连接业务岗位</h2><p>需要哪个岗位，就用相应的原生账号登录。医生身份不代替药房、医技或收费身份。</p>
+<form id="login"><label>账号<input name="username" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><label>工作范围<select name="department"><option value="331009000000010000">过敏反应科</option><option value="322663218269917184">门诊内科</option><option value="322663815429754880">挂号收费处</option><option value="322663308812357632">住院内科</option><option value="322663652522987520">护理站</option><option value="322663606385643520">处置室</option><option value="331011000000030010">信息科／过敏医技科（当前授权范围）</option><option value="">全院管理／药房／库管（无科室，须有原生权限）</option></select></label><label>其他原生科室ID（可选）<input name="department_override" inputmode="numeric" placeholder="仅填写该账号原本有权进入的科室ID"></label><button type="submit">连接 HIS</button></form><p>已配置的科室可由DSH自动连接；其他岗位使用相应原生账号。任务先核对实际接口、目标及岗位范围，正常步骤由DSH连续推进；不会自动增加账号或原生权限。</p><div id="connections"></div></section>
+<section><h2>本轮任务</h2><p>门诊任务核对患者与就诊；全院软件任务核对具体接口、目标和岗位。范围只适用于本轮，可随时撤销。</p><div id="scenarios">等待 DSH 建立任务。</div></section>
+<section><h2>当前资料与执行核对</h2><p>处方、发药、检查执行、报告分别核对；测试报告必须保留“模拟、非真实测量”说明。结果不确定时先回原生页面核对，再登记处理结论。</p><pre id="inspection">选择场景的“查看最新状态”。</pre></section>
+<footer>关闭此页面不会删除就诊。适配服务重启后可恢复原账号与任务，未配置账号需重新登录；具体范围按任务模式核对，既有操作日志保留。<a href="http://localhost:5778" target="_blank" rel="noreferrer">打开 OpenHIS</a></footer>
+</main></body></html>

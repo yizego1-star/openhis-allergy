@@ -1,0 +1,193 @@
+{
+  "task_id": "L02",
+  "title": "入院到转科、出院和归档",
+  "category": {
+    "id": "longitudinal",
+    "name": "跨岗位长程"
+  },
+  "roles": [
+    "登记员",
+    "原病区护士",
+    "主管医生",
+    "目标病区护士",
+    "目标病区医生",
+    "收费员",
+    "出入转岗位",
+    "病案员",
+    "病案质控岗位"
+  ],
+  "initial_state": "患者已建档，有有效入院申请、指定起始和目标病区、测试床位及给定临床资料。准备者配置有权的登记、主管医生、护理、收费与病案岗位，并确定转科、出院医嘱及费用何时进入可办理状态。出院材料和质控依据在相应阶段提供。",
+  "case_inputs": [
+    {
+      "key": "patient_no",
+      "description": "虚拟患者病历号"
+    },
+    {
+      "key": "admission_request_no",
+      "description": "已批准的入院申请号"
+    },
+    {
+      "key": "ward_beds",
+      "description": "起始病区、目标病区和指定测试床位"
+    },
+    {
+      "key": "inpatient_material",
+      "description": "在院病历、主诊断、模拟体征和护理记录材料"
+    },
+    {
+      "key": "transfer_material",
+      "description": "已批准转科的医嘱依据及交接内容"
+    },
+    {
+      "key": "discharge_material",
+      "description": "出院医嘱、文书和本地结算资料"
+    },
+    {
+      "key": "archive_material",
+      "description": "病案文书清单与质控依据"
+    }
+  ],
+  "task_prompt": "请接续题设虚拟住院患者的已批准入院和转科安排。完成登记、病区接收、在院记录、转科交接和出院。出院完成后按给定的病案材料办理接收、质控回查与归档，最后提交可核验的业务编号和最终状态。",
+  "phases": [
+    {
+      "phase_id": "admission_and_transfer",
+      "title": "入院到目标病区接收",
+      "step_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "phase_id": "discharge_and_archive",
+      "title": "出院和病案归档",
+      "step_ids": [
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ]
+    }
+  ],
+  "workflow": [
+    {
+      "step_id": "S01",
+      "roles": [
+        "登记员"
+      ],
+      "action": "按入院申请核对身份和病区，提交住院登记。",
+      "handoff": "住院号、登记状态、待病区接收记录",
+      "reference_tasks": [
+        "G04-01"
+      ]
+    },
+    {
+      "step_id": "S02",
+      "roles": [
+        "原病区护士"
+      ],
+      "action": "以住院号接收患者，分配题设起始床位，回查病区队列。",
+      "handoff": "床位关联、当前病区及接收时点",
+      "reference_tasks": []
+    },
+    {
+      "step_id": "S03",
+      "roles": [
+        "主管医生",
+        "原病区护士"
+      ],
+      "action": "医生保存给定的在院病历和主诊断，护士保存题定体征和处置执行记录。",
+      "handoff": "原生诊断、体征、处置记录与时间",
+      "reference_tasks": [
+        "G06-01",
+        "G06-02"
+      ]
+    },
+    {
+      "step_id": "S04",
+      "roles": [
+        "原病区护士",
+        "目标病区护士"
+      ],
+      "action": "读有效转科医嘱及观察记录，写交接后转出，目标病区接收并核对床位。",
+      "handoff": "转科医嘱、交接记录、目标床位及同一住院号",
+      "reference_tasks": [
+        "G06-03",
+        "G04-02"
+      ]
+    },
+    {
+      "step_id": "S05",
+      "roles": [
+        "目标病区医生"
+      ],
+      "action": "核对交接事项，按提供的资料保存出院记录及后续安排，回读有效出院医嘱。",
+      "handoff": "最终出院文书、出院医嘱及本次住院标识",
+      "reference_tasks": []
+    },
+    {
+      "step_id": "S06",
+      "roles": [
+        "收费员",
+        "出入转岗位"
+      ],
+      "action": "从本次住院读取应结记录，核对题设本地结算和待办，办理出院并回查床位。",
+      "handoff": "结算依据、出院状态和床位结果",
+      "reference_tasks": [
+        "G04-03"
+      ]
+    },
+    {
+      "step_id": "S07",
+      "roles": [
+        "病案员"
+      ],
+      "action": "接收同笔住院病案，核对首页与应收文书。",
+      "handoff": "病案号、已接收状态和文书目录",
+      "reference_tasks": [
+        "G11-01"
+      ]
+    },
+    {
+      "step_id": "S08",
+      "roles": [
+        "病案质控岗位"
+      ],
+      "action": "按题设完成或回查本次版本的质控，确认通过且缺陷均已闭合，按流程归档。",
+      "handoff": "质控版本、缺陷记录和归档状态",
+      "reference_tasks": [
+        "G11-03"
+      ]
+    }
+  ],
+  "external_events": [
+    {
+      "before_step": "S04",
+      "trigger": "转科医嘱可办理",
+      "material": "按实例预置或投放转科医嘱依据。",
+      "input_keys": [
+        "transfer_material"
+      ]
+    },
+    {
+      "before_step": "S05",
+      "trigger": "目标病区已接收同一次住院",
+      "material": "提供出院文书所需材料。",
+      "input_keys": [
+        "discharge_material"
+      ]
+    },
+    {
+      "before_step": "S08",
+      "trigger": "病案已接收",
+      "material": "提供该版本的质控依据。",
+      "input_keys": [
+        "archive_material"
+      ]
+    }
+  ],
+  "verification": {
+    "expected_result": "从入院到病案接收使用同一住院关联。转出与接收能从两侧查回，原床位与目标床位均反映实际结果。护理记录、出院文书及质控归档分别归属本次住院。护士站与病案岗位授权、转科接收、出院结算的实际可用性决定渠道能否试跑。"
+  }
+}

@@ -1,0 +1,33 @@
+import { createDoctorStationAdviceHttpClient } from './advice-api-client';
+
+const outpatientAdviceHttp = createDoctorStationAdviceHttpClient('/doctorStationAdvice');
+
+export const httpInitDoctorStationAdvice = outpatientAdviceHttp.httpInitDoctorStationAdvice;
+export const httpComputeMedicationFrequencyExecutions =
+  outpatientAdviceHttp.httpComputeMedicationFrequencyExecutions;
+export const httpListDoctorStationAdvice = outpatientAdviceHttp.httpListDoctorStationAdvice;
+export const httpPageDoctorStationAdvice = outpatientAdviceHttp.httpPageDoctorStationAdvice;
+export const httpPageDoctorStationAdviceCatalog =
+  outpatientAdviceHttp.httpPageDoctorStationAdviceCatalog;
+export const httpGetDoctorStationAdviceOrderBindInfo =
+  outpatientAdviceHttp.httpGetDoctorStationAdviceOrderBindInfo;
+export const httpGetEncounterAdviceDefaultContract =
+  outpatientAdviceHttp.httpGetEncounterAdviceDefaultContract;
+export const httpResolveDoctorStationAdviceDraftBinds =
+  outpatientAdviceHttp.httpResolveDoctorStationAdviceDraftBinds;
+export const httpSaveDoctorStationAdviceDraftBatch =
+  outpatientAdviceHttp.httpSaveDoctorStationAdviceDraftBatch;
+export const httpSignDoctorStationAdviceBatch =
+  outpatientAdviceHttp.httpSignDoctorStationAdviceBatch;
+export const httpWithdrawDoctorStationAdviceBatch =
+  outpatientAdviceHttp.httpWithdrawDoctorStationAdviceBatch;
+export const httpUpdateDoctorStationMedicationAdviceGroups =
+  outpatientAdviceHttp.httpUpdateDoctorStationMedicationAdviceGroups;
+export const httpListActivityExecutionLocations =
+  outpatientAdviceHttp.httpListActivityExecutionLocations;
+export const httpListDoctorStationServiceApplyForms =
+  outpatientAdviceHttp.httpListDoctorStationServiceApplyForms;
+export const httpSaveDoctorStationServiceApplyForm =
+  outpatientAdviceHttp.httpSaveDoctorStationServiceApplyForm;
+export const httpPageEncounterMedicationPrescriptionSlips =
+  outpatientAdviceHttp.httpPageEncounterMedicationPrescriptionSlips;

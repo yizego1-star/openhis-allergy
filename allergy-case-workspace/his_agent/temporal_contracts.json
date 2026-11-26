@@ -1,0 +1,872 @@
+{
+  "AuditLogQueryRequest": {
+    "source": "whale-framework/whale-audit/src/main/java/com/openhis/whale/audit/application/dto/AuditLogQueryRequest.java",
+    "sha256": "bb63da3dce5589a1a1d529d3af5ee67879deb724e889a5667c6dcc9bd1ec1a5c",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime"
+    }
+  },
+  "ScheduledJobExecutionLogQueryRequest": {
+    "source": "whale-framework/whale-job/src/main/java/com/openhis/whale/job/application/dto/ScheduledJobExecutionLogQueryRequest.java",
+    "sha256": "7fa35d88ff038f05ba221d973fe746b78cfed67fc720dd8803d8572b3b224f28",
+    "fields": {
+      "finishedAtFrom": "LocalDateTime",
+      "finishedAtTo": "LocalDateTime"
+    }
+  },
+  "CreateScheduleRequest": {
+    "source": "whale-module-booking/module-booking-application/src/main/java/com/openhis/whale/booking/application/outpatient/request/CreateScheduleRequest.java",
+    "sha256": "80ed60bda83722db89a78656bd73ced46326036e54a840eb03b176f8dee2e10c",
+    "fields": {
+      "planningHorizonStart": "LocalDateTime",
+      "planningHorizonEnd": "LocalDateTime"
+    }
+  },
+  "PublishScheduleRequest": {
+    "source": "whale-module-booking/module-booking-application/src/main/java/com/openhis/whale/booking/application/outpatient/request/PublishScheduleRequest.java",
+    "sha256": "fdae02e8b0a944506e48425cebcea83a1a56bcd8312ae86e1a818826bb8d9fba",
+    "fields": {
+      "planningHorizonStart": "LocalDateTime",
+      "planningHorizonEnd": "LocalDateTime"
+    }
+  },
+  "SlotTemplateRequest": {
+    "source": "whale-module-booking/module-booking-application/src/main/java/com/openhis/whale/booking/application/outpatient/request/SlotTemplateRequest.java",
+    "sha256": "0786cd55771aa0a94533e77e31311805b6be4dabff086815421c82563020cf9c",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime"
+    }
+  },
+  "PreviewPublishScheduleConflictsRequest": {
+    "source": "whale-module-booking/module-booking-application/src/main/java/com/openhis/whale/booking/application/outpatient/request/PreviewPublishScheduleConflictsRequest.java",
+    "sha256": "92ac5a2f70c135fabb3e7a9100bb4d7ab1b214af194fb81846f94f7ba36f2373",
+    "fields": {
+      "planningHorizonStart": "LocalDateTime",
+      "planningHorizonEnd": "LocalDateTime"
+    }
+  },
+  "UpdateScheduleDraftRequest": {
+    "source": "whale-module-booking/module-booking-application/src/main/java/com/openhis/whale/booking/application/outpatient/request/UpdateScheduleDraftRequest.java",
+    "sha256": "691e2e6e7c2080efbcc1c18fc2b7e66c96220c1c24c2626a7677fe02cea9f7c0",
+    "fields": {
+      "planningHorizonStart": "LocalDateTime",
+      "planningHorizonEnd": "LocalDateTime"
+    }
+  },
+  "ComputeFrequencyExecutionTimePointsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/basic/frequency/request/ComputeFrequencyExecutionTimePointsRequest.java",
+    "sha256": "f411fd49198abc93953625982b74ff94d124e73f4dc7c362c4727cf3c3a54a2f",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime"
+    }
+  },
+  "InventoryOpeningLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/basic/inventoryopening/dto/InventoryOpeningLineDto.java",
+    "sha256": "dec6e666e7a602f26de3e23474d641704eb9718c4f7000afda17d8fc1b13119d",
+    "fields": {
+      "endTime": "LocalDateTime",
+      "startTime": "LocalDateTime"
+    }
+  },
+  "CreateInventoryOpeningRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/basic/inventoryopening/request/CreateInventoryOpeningRequest.java",
+    "sha256": "4e6ab9928fef83c918f1a700ccb01f8332f5d02ed4906e6b0c929a0260b8ed7a",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "UpdateInventoryOpeningRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/basic/inventoryopening/request/UpdateInventoryOpeningRequest.java",
+    "sha256": "513ffdf44cfd3d5b70347e149e4c1b067efc35ac9761280c3ff5a03719fce371",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "CreatePatientRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/basic/patient/request/CreatePatientRequest.java",
+    "sha256": "60708e0816aa05b93a2ea9ffe28b639e2d0b7bb8c648329b022a7a16d7124b6f",
+    "fields": {
+      "birthDate": "LocalDateTime",
+      "deceasedDate": "LocalDateTime"
+    }
+  },
+  "SavePatientAllergyHistoryRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/clinical/allergyhistory/request/SavePatientAllergyHistoryRequest.java",
+    "sha256": "38bb8a161cf3cce32a5fae9bd0bbaf3d31d368a52dc482269fec3ae62c62542c",
+    "fields": {
+      "onsetDateTime": "LocalDateTime"
+    }
+  },
+  "PageFinanceApprovalDocumentRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/finance/approval/request/PageFinanceApprovalDocumentRequest.java",
+    "sha256": "f39aca1cb801eb4e079f1cf082fb7688614a49fa37b3d669e529952d19b30e1b",
+    "fields": {
+      "occurrenceTimeFrom": "LocalDateTime",
+      "occurrenceTimeTo": "LocalDateTime",
+      "approvalTimeFrom": "LocalDateTime",
+      "approvalTimeTo": "LocalDateTime"
+    }
+  },
+  "PageCashierSettlementApprovalsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/finance/cashiersettlementapproval/request/PageCashierSettlementApprovalsRequest.java",
+    "sha256": "1ad4ea9982abd2d98151cd5b7187e5799cddb7d0773b30e14acaf6382e39abc0",
+    "fields": {
+      "submittedFrom": "LocalDateTime",
+      "submittedTo": "LocalDateTime"
+    }
+  },
+  "PagePriceAdjustmentDocumentRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/finance/priceadjustment/request/PagePriceAdjustmentDocumentRequest.java",
+    "sha256": "c226d43267b631b0f1900a3ad17198dd70755adc5d54917fe35f570349c668cc",
+    "fields": {
+      "submitTimeFrom": "LocalDateTime",
+      "submitTimeTo": "LocalDateTime"
+    }
+  },
+  "PagePriceAdjustmentApprovedLineRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/finance/priceadjustmentdetail/request/PagePriceAdjustmentApprovedLineRequest.java",
+    "sha256": "e94738f93fc11c844ae107c5245876d4ac702ab191284eb01b87739047cb2278",
+    "fields": {
+      "approveTimeFrom": "LocalDateTime",
+      "approveTimeTo": "LocalDateTime"
+    }
+  },
+  "StopLongTermAdviceLineRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/advice/dto/StopLongTermAdviceLineRequest.java",
+    "sha256": "4117e7e499921368292692316f32c38b7959ad4d0c0f23b73d188edaa25ab0f0",
+    "fields": {
+      "stopTime": "LocalDateTime"
+    }
+  },
+  "ChangeLongTermMedicationDoseInpatientDoctorStationAdviceRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/advice/request/ChangeLongTermMedicationDoseInpatientDoctorStationAdviceRequest.java",
+    "sha256": "057a7146d499031906fbf814197cd1e3f33b5741c1e8867ae0c35f83c0e400d8",
+    "fields": {
+      "stopTime": "LocalDateTime"
+    }
+  },
+  "ChangeInpatientDoctorStationAdviceBusinessTimeRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/advice/request/ChangeInpatientDoctorStationAdviceBusinessTimeRequest.java",
+    "sha256": "57f1ac548e69b3e3d3eceb524e2454276ef00b4363ef844377c615a215fb1fb6",
+    "fields": {
+      "newTime": "LocalDateTime"
+    }
+  },
+  "CreateDischargeInpatientDoctorStationAdviceRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/advice/request/CreateDischargeInpatientDoctorStationAdviceRequest.java",
+    "sha256": "83de3abd434a469f3a6a7eb01fdbd4d1adccfc88d78356ae6a21d940238161f6",
+    "fields": {
+      "plannedDischargeTime": "LocalDateTime"
+    }
+  },
+  "StopLongTermTcmHerbalPrescriptionRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/chinesemedicine/request/StopLongTermTcmHerbalPrescriptionRequest.java",
+    "sha256": "ec6891b78312d9346d3545a3c48786b5d40b5b6befdf55ee2462e6cc0c9a020b",
+    "fields": {
+      "stopTime": "LocalDateTime"
+    }
+  },
+  "ChangeTcmHerbalPrescriptionOpenedTimeRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/chinesemedicine/request/ChangeTcmHerbalPrescriptionOpenedTimeRequest.java",
+    "sha256": "b30ab3aa6e4b10317c575e9735f65ec8d591cbb869d9217f6b43c83dc57c2a79",
+    "fields": {
+      "newOpenedTime": "LocalDateTime"
+    }
+  },
+  "PlannedSurgeryFieldsDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/doctorstation/surgeryanesth/dto/PlannedSurgeryFieldsDto.java",
+    "sha256": "62c9da0a02b2f22f78e2aa01f5689a2ac54893c1f9ec6a92028dc9145f01a153",
+    "fields": {
+      "procedureTime": "LocalDateTime"
+    }
+  },
+  "PreviewInpatientDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/financial/dailysettlement/request/PreviewInpatientDailySettlementRequest.java",
+    "sha256": "62134a81bf1d00dbb30cf40597a3999615e9074c9c3d081cc39aa7bb6640ea7a",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "SubmitInpatientDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/financial/dailysettlement/request/SubmitInpatientDailySettlementRequest.java",
+    "sha256": "995cdf2d7de151080b73792bc6fc1c7d9890411d09daa42e47b392ffac396d80",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "PageInpatientCashierSettlementHistoryRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/financial/dailysettlement/request/PageInpatientCashierSettlementHistoryRequest.java",
+    "sha256": "94c4b81aa6711c328eab7cb1a86bc41f1f87161d05e1ef6d2039e54b6da6fd81",
+    "fields": {
+      "submittedFrom": "LocalDateTime",
+      "submittedTo": "LocalDateTime"
+    }
+  },
+  "SubmitRegistrationRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/financial/registration/request/SubmitRegistrationRequest.java",
+    "sha256": "ce2200e3f0e42efce881f12821fce97afe7433d7f473cb6e6d262350d53dd0fc",
+    "fields": {
+      "birthDate": "LocalDateTime",
+      "startTime": "LocalDateTime"
+    }
+  },
+  "ConfirmInpatientSettleRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/financial/settle/request/ConfirmInpatientSettleRequest.java",
+    "sha256": "e7fedde587bd604287b1efa740734062f230654950665696c64073504bc6dd31",
+    "fields": {
+      "billDate": "LocalDateTime"
+    }
+  },
+  "PagePendingDispenseSummaryLinesRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/dispensesummary/request/PagePendingDispenseSummaryLinesRequest.java",
+    "sha256": "e82ada35d82d766ba8e446db6e63b256c6414dc1291f43147480494c01ca6e91",
+    "fields": {
+      "queryDeadline": "LocalDateTime"
+    }
+  },
+  "ConfirmDirectNurseStationPricingRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/inpatientbilling/request/ConfirmDirectNurseStationPricingRequest.java",
+    "sha256": "edf1a618aaeb3cfc0cdf16b7180b3c01a4940a43a58552e79cfef2cde3e1a6d7",
+    "fields": {
+      "pricingTime": "LocalDateTime"
+    }
+  },
+  "ConfirmSupplementNurseStationPricingRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/inpatientbilling/request/ConfirmSupplementNurseStationPricingRequest.java",
+    "sha256": "cc76c863988d7ccba8203d911c54337d423003c16cc302b7c44fcd7924d0646e",
+    "fields": {
+      "pricingTime": "LocalDateTime"
+    }
+  },
+  "ListNurseStationPricedOrdersRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/inpatientbilling/request/ListNurseStationPricedOrdersRequest.java",
+    "sha256": "57617da14ef403e3c057392b8299345cfd64b94f66edaea694aa2c29ca891a1c",
+    "fields": {
+      "pricedTimeFrom": "LocalDateTime",
+      "pricedTimeTo": "LocalDateTime"
+    }
+  },
+  "ChangeNurseStationPricingBusinessTimeRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/inpatientbilling/request/ChangeNurseStationPricingBusinessTimeRequest.java",
+    "sha256": "5f5d4e09d1d06c24327dc427c60fb32adeec4a8a2486d0f4d5ee7d990ea72b03",
+    "fields": {
+      "newTime": "LocalDateTime"
+    }
+  },
+  "NurseStationOrderExecuteWriteSlotDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/orderexecute/dto/NurseStationOrderExecuteWriteSlotDto.java",
+    "sha256": "5319d209e335be007f9edd39029ac1787f73a679f7685b3ab822a5b56c337bf8",
+    "fields": {
+      "planTime": "LocalDateTime",
+      "actualTime": "LocalDateTime",
+      "procedureTime": "LocalDateTime",
+      "anesthesiaStartTime": "LocalDateTime",
+      "anesthesiaEndTime": "LocalDateTime"
+    }
+  },
+  "ExecuteNurseStationOrdersRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/orderexecute/request/ExecuteNurseStationOrdersRequest.java",
+    "sha256": "02faf9ad712a36271e0cc296f3375efdeffe41f699b05a465df0499531309b34",
+    "fields": {
+      "executionDeadline": "LocalDateTime"
+    }
+  },
+  "SkipNurseStationOrderSlotsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/orderexecute/request/SkipNurseStationOrderSlotsRequest.java",
+    "sha256": "a8a8980ae281dbc1ffb08f7765e6d062fe9984fa1521a05f35646042d508b482",
+    "fields": {
+      "executionDeadline": "LocalDateTime"
+    }
+  },
+  "ListNurseStationOrderExecuteForPrintRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/orderexecute/request/ListNurseStationOrderExecuteForPrintRequest.java",
+    "sha256": "686eca390cab5f321e7b2787c06764b3358dc342b84ddde33a24439e99e78a59",
+    "fields": {
+      "executionDeadline": "LocalDateTime",
+      "planTimeFrom": "LocalDateTime",
+      "reqOpenedTimeFrom": "LocalDateTime",
+      "reqOpenedTimeTo": "LocalDateTime"
+    }
+  },
+  "ListNurseStationOrderExecuteRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/orderexecute/request/ListNurseStationOrderExecuteRequest.java",
+    "sha256": "34c5efbe1f57d85ad258f029e5f07314d3660ff3be495467c90d90606ee613a1",
+    "fields": {
+      "executionDeadline": "LocalDateTime"
+    }
+  },
+  "SaveNurseStationSkinTestRecordRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/skintest/request/SaveNurseStationSkinTestRecordRequest.java",
+    "sha256": "a25a40b4bfbe0eb521a02cd51386c0a3ed478ab2a4897eac88d07182af23fdf2",
+    "fields": {
+      "recordedDate": "LocalDateTime"
+    }
+  },
+  "LoadSurgeryAnesthExecuteDialogRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/surgeryanesthexecute/request/LoadSurgeryAnesthExecuteDialogRequest.java",
+    "sha256": "140128b037046e5ffc3e8c8c438e5d7bcd8a6101649df4c96b448e7bed8fe817",
+    "fields": {
+      "planTime": "LocalDateTime"
+    }
+  },
+  "SubmitSurgeryAnesthExecuteRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/nursestation/surgeryanesthexecute/request/SubmitSurgeryAnesthExecuteRequest.java",
+    "sha256": "584769d5725169d47954b030cc054821f1174ebf473d725a732f38844bd863e2",
+    "fields": {
+      "planTime": "LocalDateTime",
+      "actualTime": "LocalDateTime",
+      "procedureTime": "LocalDateTime",
+      "anesthesiaStartTime": "LocalDateTime",
+      "anesthesiaEndTime": "LocalDateTime"
+    }
+  },
+  "PreviewInpatientPharmacyDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/pharmacy/dailysettlement/request/PreviewInpatientPharmacyDailySettlementRequest.java",
+    "sha256": "b023b9c147560dc8a720e59ca9fea6116250f73cd18c7ed8af059b3e76adf853",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "SubmitInpatientPharmacyDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/pharmacy/dailysettlement/request/SubmitInpatientPharmacyDailySettlementRequest.java",
+    "sha256": "31a4da03ed8c2f3c58d72a06896d44425776c58630854a1bdf4ab5adf12ff4f8",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "PageInpatientPharmacyDailySettlementHistoryRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inpatient/pharmacy/dailysettlement/request/PageInpatientPharmacyDailySettlementHistoryRequest.java",
+    "sha256": "37c830fe5bd83f611c62075019f30bc78a60e7af504b1dd2abb9a16f90041842",
+    "fields": {
+      "submittedFrom": "LocalDateTime",
+      "submittedTo": "LocalDateTime"
+    }
+  },
+  "PageDeptIssuesRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/deptissue/request/PageDeptIssuesRequest.java",
+    "sha256": "dd881a4aed21d885d3fdeac5a3f80d91008557b250cff1e668eeda1f86baf892",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "DeptIssueLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/deptissue/dto/DeptIssueLineDto.java",
+    "sha256": "b6730f0fd6991d34601312ea91faa1f3f1d29fcee61c7b921eea089aa62bf8e9",
+    "fields": {
+      "endTime": "LocalDateTime"
+    }
+  },
+  "PageDeptIssueReturnsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/deptissuereturn/request/PageDeptIssueReturnsRequest.java",
+    "sha256": "877e1dabe3be7d8d6ba99d4d50f9842e09243758cc5374f5f7129c385ce881a6",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "DeptIssueReturnLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/deptissuereturn/dto/DeptIssueReturnLineDto.java",
+    "sha256": "4ecb1248df75aea8b33b95cfa5b20f86c142135b68fb26c7cfc116cca65bf12f",
+    "fields": {
+      "endTime": "LocalDateTime"
+    }
+  },
+  "PageDeptPurchaseRequestsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/purchaserequest/request/PageDeptPurchaseRequestsRequest.java",
+    "sha256": "f9ab459e753a568044899d7bf35cd81b44c77bc63a5ef6fe10966f883a4c86aa",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "UpdateDeptPurchaseRequestRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/purchaserequest/request/UpdateDeptPurchaseRequestRequest.java",
+    "sha256": "a243f772b48dbd4a851d4f86d6ba4b1b6084845ffa88b0fb3743343ba7c22119",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "CreateDeptPurchaseRequestRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/purchaserequest/request/CreateDeptPurchaseRequestRequest.java",
+    "sha256": "2403930a62bfb8ea98d7e32a5ff475c1ab1908c87eadbc81b4269beb39fae887",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PageDepartmentRequisitionsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/requisition/request/PageDepartmentRequisitionsRequest.java",
+    "sha256": "dd9f099e862660d4c79ff28d044ce16707250b2a7ac293cd4f324f95bffaf7a6",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "DepartmentRequisitionLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/requisition/dto/DepartmentRequisitionLineDto.java",
+    "sha256": "dd170bf2bc94601e5245be9cdb1eab8f8de065ec6cfcc5907879d78b666504f0",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime",
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PageStockInsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/stockin/request/PageStockInsRequest.java",
+    "sha256": "a8b8f28dfa2b9b2a5b64786dcd8fb1404a6304a91925c170514e8c6437b243d4",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "StockInLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/department/stockin/dto/StockInLineDto.java",
+    "sha256": "0298de40ab729e0a9a5df3bfc76cab68fcea2c42176f69359be0630dd3c3fb80",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PageDocumentDetailsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/documentdetail/request/PageDocumentDetailsRequest.java",
+    "sha256": "a7c5157dcf9bdb7d32ce003bbf212ecbfce0e57f4cbf29a3a20fcbf8f1e960d6",
+    "fields": {
+      "approvalTimeStart": "LocalDateTime",
+      "approvalTimeEnd": "LocalDateTime"
+    }
+  },
+  "PagePharmacyGainLosssRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/gainloss/request/PagePharmacyGainLosssRequest.java",
+    "sha256": "588c3f8e83b57c186aab6e1b42c0ba715a1faf236233e8b8ac44e8cdb2886d38",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PharmacyGainLossLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/gainloss/dto/PharmacyGainLossLineDto.java",
+    "sha256": "9ca42fe5f23ec308241d68d7d20bde44914802d273b64056b0b0dee634a0ed9d",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PagePharmacyRequisitionsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/requisition/request/PagePharmacyRequisitionsRequest.java",
+    "sha256": "9bcc8a39dcad74a0785fa37e80fba3618fbcf9fb718d395bb2f6fa9aa4105ff4",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PharmacyRequisitionLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/requisition/dto/PharmacyRequisitionLineDto.java",
+    "sha256": "160319d74ccf06dda76e5d2b0c488a90544022e71961d83a091457ea64c6f27b",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime",
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PagePharmacyStockInsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/stockin/request/PagePharmacyStockInsRequest.java",
+    "sha256": "4ca47dcd6cc0d68805f9eb9e2553ef2aa6d52178c89eadc14842ab6ef7bd3f42",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PharmacyStockInLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/stockin/dto/PharmacyStockInLineDto.java",
+    "sha256": "a345ca10e57c6ed79cf1043d7a54076a3c54a06b1eb7e1f95dc8a55ecfadf01b",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PagePharmacyStocktakesRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/stocktake/request/PagePharmacyStocktakesRequest.java",
+    "sha256": "fd00a58c8adc8649a8d0efbe42bfa87580bb84fb2cf17b70c874b5063dbbaf72",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PharmacyStocktakeLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/pharmacy/stocktake/dto/PharmacyStocktakeLineDto.java",
+    "sha256": "5e54ec1faeb99bd742a5270bfc1d9c20ff0dc7f82920f8a502db15a87803511a",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "PageInboundReceiptsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/inboundreceipt/request/PageInboundReceiptsRequest.java",
+    "sha256": "c9fff9e0e742f80376a0e573e05f1e039d4318282849f25cfdeb932576aeaca6",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "InboundReceiptLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/inboundreceipt/dto/InboundReceiptLineDto.java",
+    "sha256": "02a8b3bfd10e4bc093e4e28dc1f1e94ee16f6d95c20a8fc52f2c5ab2d440f79b",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime",
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "SubmitInboundReceiptApprovalRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/inboundreceipt/request/SubmitInboundReceiptApprovalRequest.java",
+    "sha256": "0301694ba2ef905ad28961917184ff74a22c2abb2b4262da1c9c1a6b178d54c7",
+    "fields": {
+      "applyClock": "LocalDateTime"
+    }
+  },
+  "PagePurchaseOrdersRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/purchaseorder/request/PagePurchaseOrdersRequest.java",
+    "sha256": "c9a6d17659b820d1e5adbb0b868cf659069484f2b144e160693d57ef02734f5c",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PurchaseOrderLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/purchaseorder/dto/PurchaseOrderLineDto.java",
+    "sha256": "916d2d69d101e8633aeada1880823aee8aff133e3341a76f266df047d43e7a7b",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "SubmitPurchaseOrderApprovalRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/purchaseorder/request/SubmitPurchaseOrderApprovalRequest.java",
+    "sha256": "4bb5a553fc66f92f97ec1d49997e4b0376b1aa7ffde70581a7e03311bfbe2f34",
+    "fields": {
+      "applyClock": "LocalDateTime"
+    }
+  },
+  "PageLinkableDeptPurchaseRequestsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/purchaseorder/request/PageLinkableDeptPurchaseRequestsRequest.java",
+    "sha256": "714d8e4bc5fea74fa70b075bc16f9cfeafc46b103d7bbef55b2d10ba2fce8b61",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "PageReturnStockInsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returnstockin/request/PageReturnStockInsRequest.java",
+    "sha256": "aa6c57a3326a3abe4932e258d7a3c2364de296133b924da6a6063ea55983f9d8",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "ReturnStockInLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returnstockin/dto/ReturnStockInLineDto.java",
+    "sha256": "a79c51b8c4191fe3a80e2b37fe07b7651bd670d881f0e6fd5487461b534852f0",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "SubmitReturnStockInApprovalRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returnstockin/request/SubmitReturnStockInApprovalRequest.java",
+    "sha256": "933d1ff2bba5440ef2781adef506b6a285dc24b444b11db51d819298983c0539",
+    "fields": {
+      "applyClock": "LocalDateTime"
+    }
+  },
+  "PageReturnToSuppliersRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returntosupplier/request/PageReturnToSuppliersRequest.java",
+    "sha256": "32709a9a7e87be29756c1a277c6592cabdea6743cb317702ffa68552d530670f",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "ReturnToSupplierLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returntosupplier/dto/ReturnToSupplierLineDto.java",
+    "sha256": "bd8e9992a52e4762c99cb0c9c8805c52fb165c0d38af0306ce4a7263ef98d35b",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "SubmitReturnToSupplierApprovalRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/returntosupplier/request/SubmitReturnToSupplierApprovalRequest.java",
+    "sha256": "7411bd5436233e08f998f89452c2c97e539943d3167786d3a09a68501235d7e9",
+    "fields": {
+      "applyClock": "LocalDateTime"
+    }
+  },
+  "PageStockOutsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/stockout/request/PageStockOutsRequest.java",
+    "sha256": "b50b982b28ac1d19e7eadf78b1b8ad7ca95f94ffc1528a3f1eae623e51a1d657",
+    "fields": {
+      "applyTimeFrom": "LocalDateTime",
+      "applyTimeTo": "LocalDateTime"
+    }
+  },
+  "StockOutLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/inventory/warehouse/stockout/dto/StockOutLineDto.java",
+    "sha256": "1c6021ef398cbef0bd7e2c99140210e323ab4941dbf4ced3576e1d4319c1cc2e",
+    "fields": {
+      "occurrenceTime": "LocalDateTime"
+    }
+  },
+  "BorrowLifecycleRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/mrms/borrow/request/BorrowLifecycleRequest.java",
+    "sha256": "6c651ac27bcc562e91bf69a5abdb4e50430087d7dc794ebea95ce0f5be945178",
+    "fields": {
+      "dueReturnAt": "LocalDateTime"
+    }
+  },
+  "DiagnosisLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/mrms/caserecord/homepage/dto/DiagnosisLineDto.java",
+    "sha256": "a24237e8cd1695ee5adb85f99d4cf52bcda0551bf14f0c402aa56ad295c8e688",
+    "fields": {
+      "confirmTime": "LocalDateTime"
+    }
+  },
+  "ProcedureLineDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/mrms/caserecord/homepage/dto/ProcedureLineDto.java",
+    "sha256": "e6996a61bbcfbadbc69aa66f86b6076930f1fad8d7a9a3e19a5a7b25df6e3292",
+    "fields": {
+      "oprnTime": "LocalDateTime",
+      "anstStartTime": "LocalDateTime",
+      "anstEndTime": "LocalDateTime"
+    }
+  },
+  "SaveHomepageRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/mrms/caserecord/homepage/request/SaveHomepageRequest.java",
+    "sha256": "f37c8ea57aa0b56d9eb3aa6c9fb4e04509abbd4b8bf13dd4648860ac2c60d714",
+    "fields": {
+      "admTime": "LocalDateTime",
+      "dscgTime": "LocalDateTime"
+    }
+  },
+  "QueryUploadPageRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/mrms/upload/medcas/request/QueryUploadPageRequest.java",
+    "sha256": "7846c9defa0588a1d2a13662233a57292fe35b0791e5ac173ed6b5160c9c089f",
+    "fields": {
+      "dscgTimeFrom": "LocalDateTime",
+      "dscgTimeTo": "LocalDateTime"
+    }
+  },
+  "CompleteOutpatientEncounterRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/doctorstation/encountermanage/request/CompleteOutpatientEncounterRequest.java",
+    "sha256": "05bee6252a468d4c3dccba9c19c094ae8609606cb61741a86cce3da083c1041b",
+    "fields": {
+      "completedAt": "LocalDateTime"
+    }
+  },
+  "StartOutpatientReceptionRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/doctorstation/encountermanage/request/StartOutpatientReceptionRequest.java",
+    "sha256": "aaa7cd61a94f1649a02b271e39ba9906f6b10c9409c8f3302e1473667780c9ff",
+    "fields": {
+      "receptionTime": "LocalDateTime"
+    }
+  },
+  "MarkOutpatientLeaveRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/doctorstation/encountermanage/request/MarkOutpatientLeaveRequest.java",
+    "sha256": "4708ddfb2f43a70059dea34c5e90655c1f08a17614406c2defde5cfdb0c11ecf",
+    "fields": {
+      "occurredAt": "LocalDateTime"
+    }
+  },
+  "ConfirmOutpatientChargeSettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/financial/charge/request/ConfirmOutpatientChargeSettlementRequest.java",
+    "sha256": "bf4bb02784044eba98da2bf2a76a1efa1d9843bc9adec12fbf64ca1f793caccf",
+    "fields": {
+      "billDate": "LocalDateTime"
+    }
+  },
+  "PreviewOutpatientDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/financial/dailysettlement/request/PreviewOutpatientDailySettlementRequest.java",
+    "sha256": "be919104aaf9c5ce647257681fea30e730b51dd73018b0e6f692a2b19bd7993d",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "SubmitOutpatientDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/financial/dailysettlement/request/SubmitOutpatientDailySettlementRequest.java",
+    "sha256": "5b09398d72770a0516ab52b11aac3a8003ac1a58cd1dd61b7b67ff6c5e6d01af",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "PageOutpatientCashierSettlementHistoryRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/financial/dailysettlement/request/PageOutpatientCashierSettlementHistoryRequest.java",
+    "sha256": "681c2865b0155ed64f795b4ed6fdb5d660a3d49c38cb3b50d3b4013b637e75b8",
+    "fields": {
+      "submittedFrom": "LocalDateTime",
+      "submittedTo": "LocalDateTime"
+    }
+  },
+  "RefundPaymentDetailSubmitDto": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/financial/refund/dto/RefundPaymentDetailSubmitDto.java",
+    "sha256": "5f2d7587338ab4acad90ac5ba306cf802e2866b5a7d3e934aa8c62802a35c0e0",
+    "fields": {
+      "payTransDate": "LocalDateTime"
+    }
+  },
+  "SaveOutpatientSkinTestRecordRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/nursestation/skintest/request/SaveOutpatientSkinTestRecordRequest.java",
+    "sha256": "ba51772ef6d2c5bf21b2e1d1cb30cd4997e2c0de7beeed5c6327bcfcead41f39",
+    "fields": {
+      "recordedDate": "LocalDateTime"
+    }
+  },
+  "ListProcedureRecordsForNurseStationRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/nursestation/treatment/request/ListProcedureRecordsForNurseStationRequest.java",
+    "sha256": "38dafe02db0f4af1e9854ca8972c7024ba2979aa8b73ae9ad58f1dfbdef8be76",
+    "fields": {
+      "startTime": "LocalDateTime",
+      "endTime": "LocalDateTime"
+    }
+  },
+  "PageOutpatientPharmacyDailySettlementHistoryRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/pharmacy/dailysettlement/request/PageOutpatientPharmacyDailySettlementHistoryRequest.java",
+    "sha256": "b271f9f29de4528ccd8dcba0583315a39b8cb188f8fe5b953fd581e1a7988039",
+    "fields": {
+      "submittedFrom": "LocalDateTime",
+      "submittedTo": "LocalDateTime"
+    }
+  },
+  "PreviewOutpatientPharmacyDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/pharmacy/dailysettlement/request/PreviewOutpatientPharmacyDailySettlementRequest.java",
+    "sha256": "87947da8b19cc5398fac905c31d1341ac9e2107ab976b03c0b96bcdfc66e2a7b",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "SubmitOutpatientPharmacyDailySettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/outpatient/pharmacy/dailysettlement/request/SubmitOutpatientPharmacyDailySettlementRequest.java",
+    "sha256": "403ee626ac52b948c4559673c573d7d2df79d4dff12e8f1a66885883439d3047",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "CompleteExamRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/pacs/execution/request/CompleteExamRequest.java",
+    "sha256": "8f0755fa3f8dcdc8fc3f8648c0532bd440f6419c329deb6fc59d9b3cad593e54",
+    "fields": {
+      "performedTime": "LocalDateTime"
+    }
+  },
+  "SaveRegistrationRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/pacs/registration/request/SaveRegistrationRequest.java",
+    "sha256": "367473c86d423cefe8fdc08d135e0c45926597ed704a3bf1c4e32be41f920b1e",
+    "fields": {
+      "scheduledTime": "LocalDateTime"
+    }
+  },
+  "CreateLocalRegistrationRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/pacs/registration/request/CreateLocalRegistrationRequest.java",
+    "sha256": "f6a8e0f2e0f004a415d054c5b102d8584f5435da7314505e046452a1d9d585a6",
+    "fields": {
+      "scheduledTime": "LocalDateTime"
+    }
+  },
+  "SearchReportsRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/pacs/report/query/request/SearchReportsRequest.java",
+    "sha256": "fb31ff60c38aa55c3d1b6bdb77212570795e715940fd7c23c61a855ee36127a6",
+    "fields": {
+      "issuedFrom": "LocalDateTime",
+      "issuedTo": "LocalDateTime"
+    }
+  },
+  "ConfirmPhysicalExamChargeSettlementRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/physicalexam/financial/charge/request/ConfirmPhysicalExamChargeSettlementRequest.java",
+    "sha256": "c101c52d19e981021760b454823e965917c3dd7f4846e3cbb188bcbc32294e7f",
+    "fields": {
+      "billDate": "LocalDateTime"
+    }
+  },
+  "ExportInpatientInOutDetailReportRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/report/inoutdetail/request/ExportInpatientInOutDetailReportRequest.java",
+    "sha256": "36a38e24ed5c4f7bbe6da31d1d34ee77956af7d6b780aefa680ae13e38aeb076",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "PageInpatientInOutDetailReportRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/report/inoutdetail/request/PageInpatientInOutDetailReportRequest.java",
+    "sha256": "b0bc020e90bb217fd9b5688de5d03fecb228e276d338847089f8a71d65dfa629",
+    "fields": {
+      "dateFrom": "LocalDateTime",
+      "dateTo": "LocalDateTime"
+    }
+  },
+  "ExportTraceNumberReportRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/report/tracenumber/request/ExportTraceNumberReportRequest.java",
+    "sha256": "858e5a26f6a338f28ca49a81ece9afe36c6aff86ef6b5ecb742585aa1955345c",
+    "fields": {
+      "flowTimeStart": "LocalDateTime",
+      "flowTimeEnd": "LocalDateTime"
+    }
+  },
+  "PageTraceNumberReportRequest": {
+    "source": "whale-health/health-application/src/main/java/com/openhis/health/application/report/tracenumber/request/PageTraceNumberReportRequest.java",
+    "sha256": "9e1d775891b035d8647c319fdd6c091db0b0d47c79cc7b2e92ef143788cfd75e",
+    "fields": {
+      "flowTimeStart": "LocalDateTime",
+      "flowTimeEnd": "LocalDateTime"
+    }
+  },
+  "SaveCatalogRatioRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusgfratiocatalog/request/SaveCatalogRatioRequest.java",
+    "sha256": "f82589130509fa6c19619a873632d130ca690331d6bd4e611eeae6f33b8cbaaf",
+    "fields": {
+      "effectiveFrom": "LocalDateTime",
+      "effectiveTo": "LocalDateTime"
+    }
+  },
+  "SaveItemRatioRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusgfratioitem/request/SaveItemRatioRequest.java",
+    "sha256": "62ce52acf332db05b34b1a7dcea192b1779612560d706f7438082b10d73c0fc3",
+    "fields": {
+      "effectiveFrom": "LocalDateTime",
+      "effectiveTo": "LocalDateTime"
+    }
+  },
+  "CreateStaffRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusstaff/request/CreateStaffRequest.java",
+    "sha256": "9ef3a7881954b72b2aefb6a1646c7ab77cab9cfc769ca25d9c2b2ecdb8ffb6cb",
+    "fields": {
+      "validFrom": "LocalDateTime",
+      "validTo": "LocalDateTime"
+    }
+  },
+  "UpdateStaffRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusstaff/request/UpdateStaffRequest.java",
+    "sha256": "0667dc69fec2cc0b00d39f29c8f9ff6dc90b0b73cc10ddda7d284b31cab55226",
+    "fields": {
+      "validFrom": "LocalDateTime",
+      "validTo": "LocalDateTime"
+    }
+  },
+  "CreateStudentRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusstudent/request/CreateStudentRequest.java",
+    "sha256": "d81fae7c6d8be777fbe02a15bdb470fb03381ab969e6a2f2589d2d47d10373cb",
+    "fields": {
+      "enrollTime": "LocalDateTime",
+      "leaveTime": "LocalDateTime"
+    }
+  },
+  "UpdateStudentRequest": {
+    "source": "whale-module-campus/module-campus-application/src/main/java/com/openhis/campus/application/campusstudent/request/UpdateStudentRequest.java",
+    "sha256": "b8e954566787a83bcbf448dcce89d34f7815d971c86daba5ad05e9d9e089d7c6",
+    "fields": {
+      "enrollTime": "LocalDateTime",
+      "leaveTime": "LocalDateTime"
+    }
+  }
+}

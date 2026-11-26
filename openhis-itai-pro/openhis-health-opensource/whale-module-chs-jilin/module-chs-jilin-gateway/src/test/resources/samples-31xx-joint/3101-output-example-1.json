@@ -1,0 +1,61 @@
+{
+  "output": {
+    "result": [
+      {
+        "jr_id": "demo-judgement-1",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-1",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      },
+      {
+        "jr_id": "demo-judgement-2",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-2",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      },
+      {
+        "jr_id": "demo-judgement-3",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-3",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      },
+      {
+        "jr_id": "demo-judgement-4",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-4",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      },
+      {
+        "jr_id": "demo-judgement-5",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-5",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      },
+      {
+        "jr_id": "demo-judgement-6",
+        "judge_result_detail_dtos": [
+          {
+            "jrd_id": "demo-detail-6",
+            "rule_id": "DEMO-RULE"
+          }
+        ]
+      }
+    ]
+  },
+  "infcode": "0"
+}

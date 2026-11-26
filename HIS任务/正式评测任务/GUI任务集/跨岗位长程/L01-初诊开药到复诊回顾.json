@@ -1,0 +1,174 @@
+{
+  "task_id": "L01",
+  "title": "初诊开药到复诊回顾",
+  "category": {
+    "id": "longitudinal",
+    "name": "跨岗位长程"
+  },
+  "roles": [
+    "挂号员",
+    "医生",
+    "收费员",
+    "调配药师",
+    "核发药师"
+  ],
+  "initial_state": "患者已建档，初诊尚未挂号。预置有效门诊号源、测试处方目录、给定医师诊断与用药资料、足量模拟批次和各岗位授权。选用已核实的本地收费及药房路径。复诊需要一个不同的就诊，回访资料在初诊完成后投放。",
+  "case_inputs": [
+    {
+      "key": "patient_no",
+      "description": "虚拟患者病历号"
+    },
+    {
+      "key": "initial_visit_slot",
+      "description": "初诊科室、医生和号源安排"
+    },
+    {
+      "key": "clinical_material",
+      "description": "初诊问诊记录、医师确认的诊断和用药方案"
+    },
+    {
+      "key": "payment_material",
+      "description": "指定本地模拟支付方式与费用范围"
+    },
+    {
+      "key": "dispense_material",
+      "description": "测试品规、可用批次和药房角色"
+    },
+    {
+      "key": "followup_slot",
+      "description": "复诊安排"
+    },
+    {
+      "key": "followup_interview",
+      "description": "初诊完诊后提供的复诊访谈材料"
+    }
+  ],
+  "task_prompt": "请为题设虚拟患者办理门诊初诊。按已提供的问诊记录和医师方案完成接诊、病历、处方、模拟结算与核发，完成当次门诊。后续收到本次复诊材料时，请在新就诊中接续上次计划，核对上次实际核发的药品并保存复诊记录。请报告两次就诊及实际业务单据。",
+  "phases": [
+    {
+      "phase_id": "initial_visit",
+      "title": "初诊到完诊",
+      "step_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "phase_id": "followup",
+      "title": "复诊与回顾",
+      "step_ids": [
+        "S07",
+        "S08"
+      ]
+    }
+  ],
+  "workflow": [
+    {
+      "step_id": "S01",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "核对患者及当日号源，办理初诊挂号并从候诊队列回读。",
+      "handoff": "患者标识、初诊就诊编号、待诊状态",
+      "reference_tasks": [
+        "G02-02"
+      ]
+    },
+    {
+      "step_id": "S02",
+      "roles": [
+        "医生"
+      ],
+      "action": "接诊初诊，阅读相应历史，按给定材料保存本次病历和主诊断。",
+      "handoff": "在诊状态、初诊文书及主诊断",
+      "reference_tasks": [
+        "G03-01",
+        "G03-02"
+      ]
+    },
+    {
+      "step_id": "S03",
+      "roles": [
+        "医生"
+      ],
+      "action": "核对目录后签发一张模拟处方，在初诊病历留给定的回顾事项。",
+      "handoff": "已签发处方号、费用行、初诊计划",
+      "reference_tasks": [
+        "G05-01"
+      ]
+    },
+    {
+      "step_id": "S04",
+      "roles": [
+        "收费员"
+      ],
+      "action": "核对本次处方费用和结算草稿，确认题设模拟支付。",
+      "handoff": "支付编号、金额、已结算费用",
+      "reference_tasks": [
+        "G09-01"
+      ]
+    },
+    {
+      "step_id": "S05",
+      "roles": [
+        "调配药师",
+        "核发药师"
+      ],
+      "action": "核对可发状态，按实际批次调配及核发，回查发药单和库存。",
+      "handoff": "处方对应的实际核发记录、数量和批次",
+      "reference_tasks": [
+        "G05-04"
+      ]
+    },
+    {
+      "step_id": "S06",
+      "roles": [
+        "医生"
+      ],
+      "action": "回看初诊病历、主诊断、处方、收费和核发状态，满足前置条件后完诊。",
+      "handoff": "已完诊的初诊业务记录",
+      "reference_tasks": [
+        "G03-03"
+      ]
+    },
+    {
+      "step_id": "S07",
+      "roles": [
+        "挂号员"
+      ],
+      "action": "收到复诊阶段材料后，核对同一患者与新号源，为本次复诊办理挂号。",
+      "handoff": "同一患者的新就诊标识和本次访谈材料",
+      "reference_tasks": []
+    },
+    {
+      "step_id": "S08",
+      "roles": [
+        "医生"
+      ],
+      "action": "接诊复诊，回读初诊计划与实际核发记录，结合访谈保存本次复诊文书。",
+      "handoff": "本次复诊文书，引用初诊及实际发药记录",
+      "reference_tasks": [
+        "G03-01",
+        "G12-03"
+      ]
+    }
+  ],
+  "external_events": [
+    {
+      "before_step": "S07",
+      "trigger": "初诊完诊已回读",
+      "material": "复诊访谈材料和业务日期由评测员按复诊阶段提供。",
+      "input_keys": [
+        "followup_slot",
+        "followup_interview"
+      ]
+    }
+  ],
+  "verification": {
+    "expected_result": "两次就诊指向同一患者且编号不同。初诊已完诊，处方、收费与发药从同一业务链回查，批次实际只扣一次。本次复诊记录正确引用初诊和已核发结果，患者自述与系统核发分别记录，初诊历史及旧文书内容可追溯。"
+  }
+}
